@@ -1,0 +1,5545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc Mừng Sinh Nhật Tường Minh — Hội Thú Bông Nhỏ</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='22' cy='18' rx='7' ry='15' transform='rotate(-12 22 18)' fill='%23FFF' stroke='%23E0B4C2' stroke-width='2.5'/%3E%3Cellipse cx='22' cy='19' rx='3.8' ry='9.5' transform='rotate(-12 22 19)' fill='%23FFC4D6'/%3E%3Cellipse cx='42' cy='18' rx='7' ry='15' transform='rotate(12 42 18)' fill='%23FFF' stroke='%23E0B4C2' stroke-width='2.5'/%3E%3Cellipse cx='42' cy='19' rx='3.8' ry='9.5' transform='rotate(12 42 19)' fill='%23FFC4D6'/%3E%3Cellipse cx='32' cy='40' rx='21' ry='18' fill='%23FFF' stroke='%23E0B4C2' stroke-width='2.5'/%3E%3Ccircle cx='24' cy='38' r='2.8' fill='%234A3338'/%3E%3Ccircle cx='40' cy='38' r='2.8' fill='%234A3338'/%3E%3Ccircle cx='23' cy='37' r='1' fill='%23FFF'/%3E%3Ccircle cx='39' cy='37' r='1' fill='%23FFF'/%3E%3Cellipse cx='18' cy='43' rx='4' ry='2.4' fill='%23FFB5CC' opacity='.8'/%3E%3Cellipse cx='46' cy='43' rx='4' ry='2.4' fill='%23FFB5CC' opacity='.8'/%3E%3Cpath d='M29.5 42.5 Q32 41 34.5 42.5 Q32 45 29.5 42.5 Z' fill='%23E87A9E'/%3E%3Cpath d='M28 45.5 Q30 48.5 32 45.5 Q34 48.5 36 45.5' fill='none' stroke='%234A3338' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="description" content="Thiệp chúc mừng sinh nhật siêu cute cùng hội thú bông đáng yêu, có nến để thổi, lời chúc ấm áp và giỏ quà thú bông tự xếp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Mali:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg-cream: #FFF9F5;
+  --bg-blush: #FFF0F4;
+  --bg-butter: #FFF8E6;
+  --surface-card: #FFFFFF;
+  --ink-primary: #4A3338;
+  --ink-secondary: #72505A;
+  --rose-primary: #C63866;
+  --rose-hover: #AE2B56;
+  --rose-soft: #F8BBD0;
+  --rose-pale: #FDE4EC;
+  --peach-soft: #FFCCBC;
+  --daisy-gold: #FFD54F;
+  --leaf-sage: #6D9F71;
+  --leaf-deep: #4A7A4E;
+  --sky-forget: #90CAF9;
+  --border-floral: #F4D2DC;
+  --border-warm: #EED5BE;
+  --focus-ring: #B83362;
+
+  --font-display: 'Mali', 'Quicksand', system-ui, sans-serif;
+  --font-body: 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-script: 'Dancing Script', 'Mali', cursive;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 28px rgba(173, 98, 122, 0.1);
+  --shadow-card: 0 6px 20px rgba(173, 98, 122, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(248, 187, 208, 0.24) 0%, transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(255, 213, 79, 0.16) 0%, transparent 26%),
+    radial-gradient(circle at 82% 72%, rgba(144, 202, 249, 0.16) 0%, transparent 26%),
+    radial-gradient(circle at 18% 84%, rgba(255, 204, 188, 0.22) 0%, transparent 28%);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.overlay-open {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.svg-defs {
+  position: absolute;
+  overflow: hidden;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Falling Petals Canvas, High-Z FX Canvas & Click-to-Bloom Layer */
+#petal-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+}
+
+body.overlay-open #petal-canvas {
+  z-index: 62;
+  opacity: 1;
+}
+
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 65;
+}
+
+.page-main,
+.flower-meadow {
+  position: relative;
+  z-index: 2;
+}
+
+.bloom-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 64;
+  overflow: hidden;
+}
+
+.click-bloom {
+  position: fixed;
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  margin-top: -27px;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 12px rgba(219, 39, 119, 0.24));
+  animation: bloomPopFade 1.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.click-bloom-companion {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(219, 39, 119, 0.2));
+  animation: bloomCompanionPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bloomPopFade {
+  0% {
+    transform: scale(0.15) rotate(-40deg);
+    opacity: 0;
+  }
+  26% {
+    transform: scale(1.24) rotate(14deg);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1.02) rotate(55deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.3) translateY(-24px) rotate(110deg);
+    opacity: 0;
+  }
+}
+
+@keyframes bloomCompanionPop {
+  0% {
+    transform: translate(0, 0) scale(0.1) rotate(-30deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 36px), var(--dy, -32px)) scale(1.05) rotate(var(--rot, 120deg));
+    opacity: 0;
+  }
+}
+
+/* Shared Layout Helpers */
+.container {
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.container-narrow {
+  width: min(100%, 46rem);
+}
+
+.section-block {
+  position: relative;
+  padding: 3.5rem 0;
+}
+
+.section-blush {
+  background-color: rgba(255, 240, 244, 0.94);
+  border-top: 2px dashed var(--border-floral);
+  border-bottom: 2px dashed var(--border-floral);
+}
+
+.section-garland {
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 42px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.section-garland svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--rose-pale);
+  border: 1.5px solid var(--border-floral);
+  color: var(--ink-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.section-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.section-desc {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 1rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--rose-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 42%;
+  height: 160%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-24deg);
+  pointer-events: none;
+  animation: glossySweep 4.2s ease-in-out infinite;
+}
+
+@keyframes glossySweep {
+  0%, 58% {
+    left: -60%;
+  }
+  100% {
+    left: 145%;
+  }
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--rose-hover);
+}
+
+.btn-secondary {
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
+  border-color: var(--border-floral);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--rose-pale);
+  border-color: var(--rose-soft);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--ink-secondary);
+  border-color: transparent;
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-blush);
+  color: var(--ink-primary);
+}
+
+/* Act 1: Envelope Intro Overlay */
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(248, 187, 208, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(255, 224, 150, 0.25) 0%, transparent 45%);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.envelope-overlay.is-leaving {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.envelope-overlay[hidden] {
+  display: none;
+}
+
+.overlay-corner {
+  position: absolute;
+  width: clamp(115px, 26vw, 240px);
+  height: clamp(115px, 26vw, 240px);
+  pointer-events: none;
+  animation: cornerSway 4.8s ease-in-out infinite;
+}
+
+.overlay-corner--tl {
+  top: -8px;
+  left: -8px;
+  transform-origin: 18% 18%;
+}
+
+.overlay-corner--tr {
+  top: -8px;
+  right: -8px;
+  transform-origin: 82% 18%;
+  animation-duration: 5.3s;
+  animation-delay: -1.1s;
+  animation-direction: reverse;
+}
+
+.overlay-corner--bl {
+  bottom: -8px;
+  left: -8px;
+  transform-origin: 18% 82%;
+  animation-duration: 5.1s;
+  animation-delay: -2.2s;
+  animation-direction: reverse;
+}
+
+.overlay-corner--br {
+  bottom: -8px;
+  right: -8px;
+  transform-origin: 82% 82%;
+  animation-duration: 4.6s;
+  animation-delay: -0.7s;
+}
+
+@keyframes cornerSway {
+  0%, 100% { transform: rotate(-4.5deg) scale(1); }
+  50% { transform: rotate(4.5deg) scale(1.03); }
+}
+
+.corner-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.envelope-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 24rem;
+  width: 100%;
+}
+
+.envelope-sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #F59E0B;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+  animation: twinklePulse 2.4s ease-in-out infinite;
+}
+
+.envelope-sparkle--1 { top: -18px; left: 6%; animation-delay: 0s; color: #FBBF24; }
+.envelope-sparkle--2 { top: 22%; right: -6%; font-size: 1.65rem; animation-delay: 0.6s; color: #F472B6; }
+.envelope-sparkle--3 { bottom: 16%; left: -4%; font-size: 1.5rem; animation-delay: 1.2s; color: #60A5FA; }
+.envelope-sparkle--4 { bottom: -6px; right: 10%; font-size: 1.25rem; animation-delay: 1.8s; color: #FBBF24; }
+
+@keyframes twinklePulse {
+  0%, 100% { transform: scale(0.55) rotate(-12deg); opacity: 0.35; }
+  50% { transform: scale(1.22) rotate(14deg); opacity: 1; }
+}
+
+.envelope-eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+
+.envelope-to {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 6vw, 2.5rem);
+  font-weight: 700;
+  color: var(--rose-primary);
+  line-height: 1.2;
+}
+
+.envelope-btn {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 300 / 200;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  perspective: 900px;
+  animation: envelopeFloat 3s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.envelope-btn:hover {
+  animation-play-state: paused;
+  transform: translateY(-10px) scale(1.03);
+}
+
+.envelope-btn.is-opening {
+  animation: none;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+  50% { transform: translateY(-10px) rotate(0.8deg); }
+}
+
+.envelope-shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -14px;
+  height: 22px;
+  background: rgba(173, 98, 122, 0.22);
+  border-radius: 50%;
+  filter: blur(8px);
+  animation: shadowBreathe 3s ease-in-out infinite;
+}
+
+@keyframes shadowBreathe {
+  0%, 100% { transform: scaleX(1); opacity: 0.9; }
+  50% { transform: scaleX(0.84); opacity: 0.55; }
+}
+
+.envelope-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #FDE5ED;
+  border: 2px solid #EAB5C7;
+  border-radius: 14px;
+  overflow: visible;
+  box-shadow: var(--shadow-soft);
+}
+
+.envelope-letter-peek {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 16%;
+  height: 76%;
+  background: #FFFFFF;
+  border: 1.5px solid #F3D4DE;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.peek-line {
+  width: 78%;
+  height: 6px;
+  border-radius: 99px;
+  background: #FBE4EC;
+}
+
+.peek-line--short {
+  width: 46%;
+}
+
+.peek-flower {
+  width: 54px;
+  height: 54px;
+  margin-top: 0.05rem;
+}
+
+.envelope-fold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.envelope-fold--left {
+  background: #FAD7E3;
+  clip-path: polygon(0 0, 52% 56%, 0 100%);
+  border-radius: 12px 0 0 12px;
+}
+
+.envelope-fold--right {
+  background: #F7CDDC;
+  clip-path: polygon(100% 0, 48% 56%, 100% 100%);
+  border-radius: 0 12px 12px 0;
+}
+
+.envelope-fold--bottom {
+  background: #FCE3EC;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  border-radius: 0 0 12px 12px;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #F8C4D6;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  border-radius: 12px 12px 0 0;
+  transform-origin: top center;
+  transition: transform 0.55s cubic-bezier(0.34, 1.2, 0.64, 1);
+  z-index: 3;
+}
+
+.envelope-sprig {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.envelope-sprig--left {
+  left: -14px;
+  bottom: -12px;
+}
+
+.envelope-sprig--right {
+  right: -14px;
+  top: -14px;
+}
+
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--rose-primary);
+  border: 3px solid #FFF2F6;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  box-shadow: 0 5px 14px rgba(173, 52, 92, 0.35);
+  z-index: 5;
+  animation: waxHeartbeat 1.85s ease-in-out infinite;
+  transition: transform 0.35s ease, opacity 0.3s ease;
+}
+
+.wax-seal::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(244, 114, 182, 0.72);
+  pointer-events: none;
+  animation: waxHaloRing 1.85s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+}
+
+@keyframes waxHeartbeat {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  14% { transform: translate(-50%, -50%) scale(1.09); }
+  28% { transform: translate(-50%, -50%) scale(0.99); }
+  42% { transform: translate(-50%, -50%) scale(1.06); }
+  58% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes waxHaloRing {
+  0% { transform: scale(0.9); opacity: 0.85; }
+  100% { transform: scale(1.58); opacity: 0; }
+}
+
+.wax-heart {
+  width: 24px;
+  height: 24px;
+}
+
+.wax-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.envelope-btn.is-opening .envelope-flap {
+  transform: rotateX(175deg);
+}
+
+.envelope-btn.is-opening .wax-seal {
+  animation: none;
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+}
+
+.envelope-btn.is-opening .wax-seal::after {
+  animation: none;
+  opacity: 0;
+}
+
+.envelope-btn.is-opening .envelope-letter-peek {
+  transform: translateY(-48px);
+}
+
+.envelope-hint {
+  margin: 1.75rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+/* Act 2: Hero Section */
+.hero-section {
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+.hero-card {
+  position: relative;
+  width: min(100%, 52rem);
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+  background: var(--surface-card);
+  border: 2px solid var(--border-floral);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  overflow: hidden;
+}
+
+@media (max-width: 599px) {
+  .hero-card {
+    padding-bottom: 5rem;
+  }
+}
+
+.floral-arch {
+  position: relative;
+  width: calc(100% + 2.5rem);
+  margin: 0 -1.25rem 0.5rem;
+  pointer-events: none;
+}
+
+.bunting-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.floral-arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bunting-buddy {
+  position: absolute;
+  top: clamp(18px, 5vw, 34px);
+  width: clamp(54px, 11vw, 84px);
+  height: clamp(54px, 11vw, 84px);
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(173, 98, 122, 0.16));
+  animation: buddyWave 3.2s ease-in-out infinite;
+}
+
+.bunting-buddy--left {
+  left: clamp(8px, 3vw, 24px);
+  transform-origin: center bottom;
+}
+
+.bunting-buddy--right {
+  right: clamp(8px, 3vw, 24px);
+  transform-origin: center bottom;
+  animation-delay: -1.3s;
+  animation-direction: reverse;
+}
+
+@keyframes buddyWave {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-5px); }
+}
+
+/* Scroll Reveal & Hero Staggered Spring Entrances */
+body.reveal-ready .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px) scale(0.96);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.34, 1.42, 0.64, 1);
+}
+
+body.reveal-ready .reveal-on-scroll.is-in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+body.reveal-ready .wish-flower-card.reveal-on-scroll:nth-child(1) { transition-delay: 0.03s; }
+body.reveal-ready .wish-flower-card.reveal-on-scroll:nth-child(2) { transition-delay: 0.1s; }
+body.reveal-ready .wish-flower-card.reveal-on-scroll:nth-child(3) { transition-delay: 0.17s; }
+body.reveal-ready .wish-flower-card.reveal-on-scroll:nth-child(4) { transition-delay: 0.24s; }
+body.reveal-ready .wish-flower-card.reveal-on-scroll:nth-child(5) { transition-delay: 0.31s; }
+body.reveal-ready .wish-flower-card.reveal-on-scroll:nth-child(6) { transition-delay: 0.38s; }
+
+body.reveal-ready .bouquet-controls-panel.reveal-on-scroll {
+  transition-delay: 0.12s;
+}
+
+.hero-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-card.is-waiting-reveal .hero-reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.94);
+}
+
+.hero-card .hero-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero-butterflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-butterfly {
+  position: absolute;
+  width: clamp(28px, 5vw, 38px);
+  height: auto;
+  filter: drop-shadow(0 3px 6px rgba(173, 98, 122, 0.22));
+}
+
+.hero-butterfly .butterfly-wings {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: wingFlap 0.42s ease-in-out infinite alternate;
+}
+
+.hero-butterfly--1 {
+  top: 22%;
+  left: 4%;
+  animation: heroButterflyPath1 6.5s ease-in-out infinite;
+}
+
+.hero-butterfly--2 {
+  top: 28%;
+  right: 4%;
+  animation: heroButterflyPath2 7.2s ease-in-out infinite;
+}
+
+@keyframes wingFlap {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0.45); }
+}
+
+@keyframes heroButterflyPath1 {
+  0%, 100% { transform: translate(0, 0) rotate(-10deg); }
+  30% { transform: translate(18px, -18px) rotate(12deg); }
+  65% { transform: translate(32px, 6px) rotate(-6deg); }
+}
+
+@keyframes heroButterflyPath2 {
+  0%, 100% { transform: translate(0, 0) rotate(10deg); }
+  35% { transform: translate(-20px, -16px) rotate(-12deg); }
+  70% { transform: translate(-34px, 8px) rotate(8deg); }
+}
+
+.sway-slow {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: gentleSway 4.2s ease-in-out infinite;
+}
+
+.sway-mid {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: gentleSwayMid 3.7s ease-in-out infinite reverse;
+}
+
+.sway-slow-alt {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: gentleSway 4.6s ease-in-out infinite;
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.03); }
+}
+
+@keyframes gentleSwayMid {
+  0%, 100% { transform: rotate(-3.2deg) translateY(0); }
+  50% { transform: rotate(3.2deg) translateY(-3px); }
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.ribbon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: var(--rose-pale);
+  border: 1.5px solid var(--rose-soft);
+  color: var(--ink-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.age-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-butter);
+  border: 1.5px solid #F2D07A;
+  color: var(--ink-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.age-pill[hidden] {
+  display: none;
+}
+
+.hero-title {
+  margin: 0 auto 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--ink-primary);
+  outline: none;
+}
+
+.hero-name {
+  font-family: var(--font-script);
+  font-size: 1.16em;
+  color: var(--rose-primary);
+  display: inline-block;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .hero-name {
+    background-image: linear-gradient(110deg, #C63866 0%, #E11D48 28%, #C026D3 52%, #C63866 78%, #E11D48 100%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: nameSheen 5.2s ease-in-out infinite;
+  }
+}
+
+@keyframes nameSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-subtitle {
+  max-width: 32rem;
+  margin: 0 auto 1.25rem;
+  color: var(--ink-secondary);
+  font-size: clamp(0.96rem, 2.5vw, 1.08rem);
+}
+
+.hero-illustration {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.15rem, 1.5vw, 0.5rem);
+}
+
+.hero-buddy {
+  position: relative;
+  width: clamp(58px, 14vw, 86px);
+  height: clamp(58px, 14vw, 86px);
+  flex-shrink: 0;
+  margin-bottom: 14px;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(173, 98, 122, 0.16));
+  animation: buddyBob 2.7s ease-in-out infinite;
+}
+
+.hero-buddy--duck {
+  animation-delay: -0.6s;
+}
+
+.hero-buddy--bear {
+  animation-delay: -1.4s;
+}
+
+@keyframes buddyBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.bunny-pet-btn {
+  display: block;
+  width: min(100%, 260px);
+  flex: 0 1 260px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 28px;
+  cursor: pointer;
+  animation: bunnyBob 2.6s ease-in-out infinite;
+  transition: filter 0.2s ease;
+}
+
+.bunny-pet-btn:hover {
+  filter: drop-shadow(0 8px 16px rgba(219, 39, 119, 0.22));
+}
+
+.bunny-pet-btn.is-jumping {
+  animation: bunnyJump 0.65s cubic-bezier(0.28, 1.55, 0.5, 1) forwards;
+}
+
+@keyframes bunnyBob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.015); }
+}
+
+@keyframes bunnyJump {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(6px) scale(1.08, 0.9); }
+  48% { transform: translateY(-24px) scale(0.95, 1.07); }
+  72% { transform: translateY(-3px) scale(1.04, 0.96); }
+  88% { transform: translateY(-9px) scale(0.99, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+.bunny-float {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  line-height: 1;
+}
+
+.bunny-float--heart-l {
+  top: 12%;
+  left: 6%;
+  color: #F472B6;
+  font-size: 1.15rem;
+  animation: bunnyHeartFloat 2.8s ease-in-out infinite;
+}
+
+.bunny-float--heart-r {
+  top: 18%;
+  right: 6%;
+  color: #FB7185;
+  font-size: 1rem;
+  animation: bunnyHeartFloat 3.1s ease-in-out infinite 1.1s;
+}
+
+.bunny-float--sparkle-l {
+  top: 40%;
+  left: 0;
+  color: #FBBF24;
+  font-size: 1.05rem;
+  animation: twinklePulse 2.3s ease-in-out infinite 0.4s;
+}
+
+.bunny-float--sparkle-r {
+  top: 6%;
+  right: 18%;
+  color: #F59E0B;
+  font-size: 1.2rem;
+  animation: twinklePulse 2.1s ease-in-out infinite 1.4s;
+}
+
+@keyframes bunnyHeartFloat {
+  0%, 100% { transform: translateY(0) scale(0.85) rotate(-8deg); opacity: 0.45; }
+  50% { transform: translateY(-14px) scale(1.18) rotate(8deg); opacity: 1; }
+}
+
+.bunny-basket-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bunny-ears {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: earWiggle 2.8s ease-in-out infinite;
+}
+
+@keyframes earWiggle {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  66% { transform: rotate(-6deg); }
+  78% { transform: rotate(6deg); }
+  88% { transform: rotate(-3deg); }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.hero-tip {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.hero-corner {
+  position: absolute;
+  bottom: 4px;
+  width: clamp(64px, 14vw, 94px);
+  height: clamp(64px, 14vw, 94px);
+  pointer-events: none;
+  opacity: 0.96;
+  filter: drop-shadow(0 4px 8px rgba(173, 98, 122, 0.14));
+  animation: cornerSway 4.4s ease-in-out infinite;
+}
+
+.hero-corner--bl {
+  left: 6px;
+  transform-origin: center bottom;
+}
+
+.hero-corner--br {
+  right: 6px;
+  transform-origin: center bottom;
+  animation-delay: -1.8s;
+  animation-direction: reverse;
+}
+
+/* Act 3: Interactive Birthday Cake */
+.cake-stage {
+  position: relative;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 1.75rem;
+  background: var(--surface-card);
+  border: 2px solid var(--border-floral);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.cake-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.25rem, 1.5vw, 0.75rem);
+  margin: 0 auto 1.25rem;
+}
+
+.cake-cheer-animal {
+  width: clamp(58px, 14vw, 88px);
+  height: clamp(58px, 14vw, 88px);
+  flex-shrink: 0;
+  margin-bottom: 16px;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(173, 98, 122, 0.16));
+  animation: buddyBob 2.6s ease-in-out infinite;
+}
+
+.cake-cheer-animal--right {
+  animation-delay: -1.1s;
+}
+
+.cake-stage.is-cheering .cake-cheer-animal {
+  animation: animalCheerBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+}
+
+.cake-stage.is-cheering .cake-cheer-animal--right {
+  animation-delay: -0.25s;
+}
+
+@keyframes animalCheerBounce {
+  0% { transform: translateY(0) scale(1.06, 0.94) rotate(-6deg); }
+  100% { transform: translateY(-18px) scale(0.96, 1.08) rotate(6deg); }
+}
+
+.cake-visual {
+  width: min(100%, 340px);
+  flex: 0 1 340px;
+  margin: 0;
+}
+
+@media (max-width: 479px) {
+  .cake-stage {
+    margin-top: 0.5rem;
+    padding: 2.5rem 0.75rem 1.75rem;
+  }
+
+  .cake-row {
+    display: block;
+  }
+
+  .cake-cheer-animal {
+    position: absolute;
+    top: -24px;
+    width: 58px;
+    height: 58px;
+    margin: 0;
+    z-index: 3;
+  }
+
+  .cake-cheer-animal--left {
+    left: 10px;
+  }
+
+  .cake-cheer-animal--right {
+    right: 10px;
+  }
+
+  .cake-visual {
+    width: 100%;
+    max-width: 311px;
+    flex: none;
+    margin: 0 auto;
+  }
+
+  .candles-row {
+    width: 31%;
+    padding-top: 1.25rem;
+  }
+
+  .candle-btn {
+    width: 18px;
+    height: 62px;
+  }
+
+  .candle-stick {
+    width: 11px;
+    height: 34px;
+  }
+
+  .flame {
+    width: 11px;
+    height: 19px;
+  }
+}
+
+.candles-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 34%;
+  gap: 0;
+  margin: 0 auto -6.67%;
+  padding-top: 1.5rem;
+}
+
+.candle-btn {
+  position: relative;
+  width: 24px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: transform 0.16s ease;
+}
+
+.candle-btn:hover {
+  transform: translateY(-2px);
+}
+
+.candle-stick {
+  width: 14px;
+  height: 42px;
+  border-radius: 5px 5px 3px 3px;
+  border: 1.5px solid rgba(74, 51, 56, 0.18);
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(255, 255, 255, 0.55) 0 4px,
+    transparent 4px 9px
+  );
+}
+
+.candle-stick--rose { background-color: #F48FB1; }
+.candle-stick--gold { background-color: #FFD54F; }
+.candle-stick--sky { background-color: #81D4FA; }
+.candle-stick--mint { background-color: #A5D6A7; }
+.candle-stick--peach { background-color: #FFAB91; }
+
+.wick {
+  width: 2px;
+  height: 7px;
+  background: #5C4033;
+  border-radius: 2px;
+}
+
+.flame {
+  position: relative;
+  width: 14px;
+  height: 23px;
+  margin-bottom: -1px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 72%, #FFFDE7 0%, #FFD54F 48%, #FF7043 100%);
+  box-shadow: 0 0 14px rgba(255, 193, 7, 0.92), 0 0 26px rgba(255, 138, 101, 0.45);
+  transform-origin: center bottom;
+  animation: flicker 0.56s ease-in-out infinite alternate;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.flame::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 130, 0.65) 0%, rgba(255, 193, 7, 0) 70%);
+  pointer-events: none;
+  z-index: -1;
+  animation: haloPulse 1.15s ease-in-out infinite alternate;
+}
+
+@keyframes haloPulse {
+  0% { transform: translate(-50%, -50%) scale(0.88); opacity: 0.68; }
+  100% { transform: translate(-50%, -50%) scale(1.24); opacity: 1; }
+}
+
+.candle-btn:nth-child(even) .flame {
+  animation-duration: 0.46s;
+  animation-delay: -0.18s;
+}
+
+.candle-btn:nth-child(3) .flame {
+  animation-duration: 0.62s;
+  animation-delay: -0.09s;
+}
+
+@keyframes flicker {
+  0% { transform: scale(0.96, 1.04) rotate(-5deg) skewX(-3deg); }
+  50% { transform: scale(1.06, 0.94) rotate(2deg) skewX(2deg); }
+  100% { transform: scale(1.09, 1.08) rotate(5deg) skewX(3deg); }
+}
+
+.smoke {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: rgba(168, 152, 160, 0.62);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.smoke::before,
+.smoke::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(186, 170, 178, 0.56);
+  opacity: 0;
+}
+
+.candle-btn.is-blown .flame {
+  opacity: 0;
+  transform: scale(0.2);
+  animation: none;
+}
+
+.candle-btn.is-blown .smoke {
+  animation: smokeRise 1.15s ease-out forwards;
+}
+
+.candle-btn.is-blown .smoke::before {
+  animation: smokeRiseLeft 1.25s ease-out 0.14s forwards;
+}
+
+.candle-btn.is-blown .smoke::after {
+  animation: smokeRiseRight 1.35s ease-out 0.28s forwards;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.85;
+    transform: translateY(10px) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) translateX(6px) scale(2.4);
+  }
+}
+
+@keyframes smokeRiseLeft {
+  0% {
+    opacity: 0.8;
+    transform: translateY(6px) translateX(0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-36px) translateX(-14px) scale(2.1);
+  }
+}
+
+@keyframes smokeRiseRight {
+  0% {
+    opacity: 0.72;
+    transform: translateY(4px) translateX(0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) translateX(14px) scale(2.3);
+  }
+}
+
+.cake-visual.is-celebrating {
+  animation: cakeCelebrate 0.9s cubic-bezier(0.28, 1.55, 0.5, 1);
+}
+
+@keyframes cakeCelebrate {
+  0% { transform: scale(1) translateY(0); }
+  22% { transform: scale(1.06, 0.94) translateY(5px); }
+  48% { transform: scale(0.97, 1.05) translateY(-16px); }
+  72% { transform: scale(1.03, 0.98) translateY(2px); }
+  88% { transform: scale(0.99, 1.01) translateY(-5px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.cake-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cake-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cake-status {
+  display: inline-block;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-floral);
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.cake-status.is-celebrate {
+  background: var(--bg-butter);
+  border-color: #F2C96B;
+  animation: statusPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes statusPop {
+  0% { transform: scale(0.75); opacity: 0.6; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Act 4: Letter Card */
+.letter-card {
+  position: relative;
+  background: #FFFDFB;
+  border: 2px solid var(--border-floral);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem clamp(1.25rem, 5vw, 3rem) 2.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.letter-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1.5px dashed #F3CDD9;
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
+}
+
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  width: 78px;
+  height: 24px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(248, 187, 208, 0.8) 0 8px,
+    rgba(255, 224, 234, 0.85) 8px 16px
+  );
+  border: 1px solid rgba(227, 150, 176, 0.45);
+  pointer-events: none;
+}
+
+.washi-tape--left {
+  left: 22px;
+  transform: rotate(-8deg);
+}
+
+.washi-tape--right {
+  right: 22px;
+  transform: rotate(7deg);
+}
+
+.letter-flower {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+  transform-origin: center center;
+  animation: pressedFlowerSway 4.8s ease-in-out infinite;
+}
+
+.letter-flower--tl { top: -18px; left: -14px; animation-delay: 0s; }
+
+.letter-animal {
+  position: absolute;
+  width: clamp(54px, 12vw, 72px);
+  height: clamp(54px, 12vw, 72px);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(173, 98, 122, 0.16));
+  animation: buddyBob 3.6s ease-in-out infinite;
+}
+
+.letter-animal--tr {
+  top: -28px;
+  right: 10px;
+  animation-delay: -0.9s;
+}
+
+.letter-animal--br {
+  bottom: -22px;
+  right: -14px;
+  animation-delay: -2.1s;
+}
+
+@keyframes pressedFlowerSway {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(6deg) scale(1.06); }
+}
+
+.letter-sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.05rem;
+  color: #F59E0B;
+  animation: twinklePulse 2.5s ease-in-out infinite;
+}
+
+.letter-sparkle--tl { top: 6px; left: 96px; color: #F472B6; animation-delay: 0.2s; }
+.letter-sparkle--tr { top: 8px; right: 98px; color: #FBBF24; animation-delay: 1.2s; }
+
+.letter-greeting {
+  position: relative;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.65rem, 4.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--rose-primary);
+}
+
+.letter-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: var(--ink-primary);
+  font-size: clamp(0.98rem, 2.2vw, 1.06rem);
+  line-height: 1.75;
+}
+
+.letter-body p {
+  margin: 0;
+}
+
+.letter-signature {
+  position: relative;
+  margin: 1.5rem 0 0;
+  text-align: right;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 4vw, 1.95rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* Act 5: Wish Garden */
+.progress-pill {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-floral);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.wish-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .wish-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .wish-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.wish-flower-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 2px solid var(--border-floral);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.wish-flower-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rose-soft);
+}
+
+.wish-flower-card:has(.wish-card-trigger:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.wish-flower-visual {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  display: block;
+  margin-bottom: 0.75rem;
+  transform: scale(0.84) rotate(-8deg);
+  filter: saturate(0.75);
+  animation: wishIdleFloat 3.4s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+}
+
+.wish-flower-visual::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 3px solid rgba(244, 114, 182, 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wish-flower-card:nth-child(1) .wish-flower-visual { animation-delay: 0s; }
+.wish-flower-card:nth-child(2) .wish-flower-visual { animation-delay: -0.6s; }
+.wish-flower-card:nth-child(3) .wish-flower-visual { animation-delay: -1.2s; }
+.wish-flower-card:nth-child(4) .wish-flower-visual { animation-delay: -1.8s; }
+.wish-flower-card:nth-child(5) .wish-flower-visual { animation-delay: -2.4s; }
+.wish-flower-card:nth-child(6) .wish-flower-visual { animation-delay: -3s; }
+
+@keyframes wishIdleFloat {
+  0%, 100% { transform: scale(0.84) translateY(0) rotate(-8deg); }
+  50% { transform: scale(0.88) translateY(-6px) rotate(4deg); }
+}
+
+.wish-flower-visual svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wish-flower-name {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.wish-card-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.wish-card-trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.wish-card-trigger:focus-visible {
+  outline: none;
+}
+
+.wish-flower-hint {
+  font-size: 0.86rem;
+  color: var(--rose-primary);
+  font-weight: 700;
+}
+
+.wish-flower-message {
+  position: relative;
+  margin: 0.6rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.wish-flower-card.is-bloomed {
+  background: #FFFDFE;
+  border-color: var(--rose-primary);
+}
+
+.wish-flower-card.is-bloomed::before {
+  content: '✦';
+  position: absolute;
+  top: 0.65rem;
+  right: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--daisy-gold);
+  pointer-events: none;
+}
+
+.wish-flower-card.is-bloomed[data-wish-animal="bunny"] {
+  background: #FFF1F6;
+  border-color: #E36E95;
+}
+
+.wish-flower-card.is-bloomed[data-wish-animal="cat"] {
+  background: #FFF4EC;
+  border-color: #E3936B;
+}
+
+.wish-flower-card.is-bloomed[data-wish-animal="shiba"] {
+  background: #FFF7DE;
+  border-color: #E2A019;
+}
+
+.wish-flower-card.is-bloomed[data-wish-animal="capybara"] {
+  background: #FBF3EB;
+  border-color: #C48A5E;
+}
+
+.wish-flower-card.is-bloomed[data-wish-animal="panda"] {
+  background: #F2F7FF;
+  border-color: #5DA3EC;
+}
+
+.wish-flower-card.is-bloomed[data-wish-animal="duck"] {
+  background: #FFFBEC;
+  border-color: #E4B23C;
+}
+
+.wish-flower-card.is-bloomed .wish-flower-visual {
+  animation: wishBloomPop 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  filter: saturate(1.12);
+}
+
+.wish-flower-card.is-bloomed .wish-flower-visual::after {
+  animation: wishRippleRing 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.wish-flower-card.is-bloomed[data-wish-animal="cat"] .wish-flower-visual::after { border-color: rgba(251, 146, 60, 0.78); }
+.wish-flower-card.is-bloomed[data-wish-animal="shiba"] .wish-flower-visual::after { border-color: rgba(245, 158, 11, 0.78); }
+.wish-flower-card.is-bloomed[data-wish-animal="capybara"] .wish-flower-visual::after { border-color: rgba(196, 138, 94, 0.78); }
+.wish-flower-card.is-bloomed[data-wish-animal="panda"] .wish-flower-visual::after { border-color: rgba(96, 165, 250, 0.78); }
+.wish-flower-card.is-bloomed[data-wish-animal="duck"] .wish-flower-visual::after { border-color: rgba(251, 191, 36, 0.78); }
+
+@keyframes wishBloomPop {
+  0% { transform: scale(0.75) rotate(-140deg); }
+  55% { transform: scale(1.24) rotate(16deg); }
+  80% { transform: scale(1.02) rotate(-4deg); }
+  100% { transform: scale(1.08) rotate(0deg); }
+}
+
+@keyframes wishRippleRing {
+  0% { transform: scale(0.55); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.wish-flower-card.is-bloomed .wish-flower-hint {
+  display: none;
+}
+
+.wish-complete-banner {
+  margin: 0 auto;
+  max-width: 34rem;
+  max-height: 0;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-butter);
+  border: 0 solid #F2C96B;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+  transition: opacity 0.35s ease, max-height 0.4s ease, padding 0.35s ease, margin 0.35s ease, border-width 0.2s ease, visibility 0.35s ease;
+}
+
+.wish-complete-banner.is-visible {
+  margin: 1.75rem auto 0;
+  max-height: 14rem;
+  padding: 1.25rem 1.5rem;
+  border-width: 2px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.complete-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.complete-text {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+/* Act 6: Bouquet Builder */
+.bouquet-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 800px) {
+  .bouquet-layout {
+    grid-template-columns: minmax(0, 380px) 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.bouquet-preview {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 360 / 380;
+  margin: 0 auto;
+  background: var(--surface-card);
+  border: 2px solid var(--border-floral);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.bouquet-corner {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+}
+
+.bouquet-corner--tl {
+  top: -14px;
+  left: -10px;
+}
+
+.bouquet-corner--br {
+  bottom: -12px;
+  right: -8px;
+}
+
+.bouquet-preview.is-wiggling {
+  animation: bouquetWiggle 0.58s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bouquetWiggle {
+  0% { transform: scale(1) rotate(0deg); }
+  22% { transform: scale(1.04) rotate(-3.5deg); }
+  48% { transform: scale(1.05) rotate(3.5deg); }
+  74% { transform: scale(1.02) rotate(-1.6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.bouquet-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bouquet-flower-pop {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: bouquetPop 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bouquetPop {
+  0% { transform: scale(0.12) rotate(-35deg); opacity: 0; }
+  65% { transform: scale(1.16) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.bouquet-controls-panel {
+  background: var(--surface-card);
+  border: 2px solid var(--border-floral);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.bouquet-count {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.flower-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 520px) {
+  .flower-picker-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.picker-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-floral);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.picker-btn svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.picker-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--rose-pale);
+  border-color: var(--rose-soft);
+}
+
+.picker-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bouquet-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Act 7: Swaying Flower Meadow Footer */
+.flower-meadow {
+  position: relative;
+  margin-top: 2rem;
+  padding: 2.25rem 1rem 5.5rem;
+  background: linear-gradient(180deg, var(--bg-cream) 0%, #EEF7EC 42%, #DCEFD9 100%);
+  border-top: 2px dashed #C7E0C3;
+  text-align: center;
+  overflow: hidden;
+}
+
+.meadow-caption {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  color: var(--leaf-deep);
+  font-weight: 700;
+}
+
+.meadow-butterflies {
+  position: relative;
+  max-width: 52rem;
+  height: 0;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.meadow-butterfly {
+  position: absolute;
+  width: 32px;
+  height: 24px;
+  filter: drop-shadow(0 2px 5px rgba(74, 122, 78, 0.22));
+  animation: butterflyFloat 4.6s ease-in-out infinite;
+}
+
+.meadow-butterfly--1 {
+  top: -10px;
+  left: 10%;
+}
+
+.meadow-butterfly--2 {
+  top: -16px;
+  right: 12%;
+  animation-delay: -1.6s;
+  animation-duration: 5.1s;
+  animation-direction: reverse;
+}
+
+@keyframes butterflyFloat {
+  0%, 100% { transform: translate(0, 0) rotate(-10deg) scaleX(1); }
+  25% { transform: translate(16px, -14px) rotate(6deg) scaleX(0.62); }
+  50% { transform: translate(28px, -4px) rotate(12deg) scaleX(1); }
+  75% { transform: translate(10px, -18px) rotate(-6deg) scaleX(0.66); }
+}
+
+.meadow-strip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1rem 0.85rem;
+  max-width: 58rem;
+  margin: 0 auto 0.25rem;
+  padding-bottom: 1.1rem;
+}
+
+.meadow-flower {
+  position: relative;
+  width: 60px;
+  height: 70px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transform-origin: center bottom;
+  animation: meadowSway 3.4s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.meadow-flower:nth-child(1) { animation-delay: 0s; }
+.meadow-flower:nth-child(2) { animation-delay: -0.35s; }
+.meadow-flower:nth-child(3) { animation-delay: -0.7s; }
+.meadow-flower:nth-child(4) { animation-delay: -1.05s; }
+.meadow-flower:nth-child(5) { animation-delay: -1.4s; }
+.meadow-flower:nth-child(6) { animation-delay: -1.75s; }
+.meadow-flower:nth-child(7) { animation-delay: -2.1s; }
+.meadow-flower:nth-child(8) { animation-delay: -2.45s; }
+.meadow-flower:nth-child(9) { animation-delay: -2.8s; }
+
+.meadow-flower--animal {
+  width: 62px;
+  height: 70px;
+  animation: paradeBob 2.9s ease-in-out infinite;
+}
+
+.meadow-flower--tiny-flower {
+  width: 48px;
+  height: 70px;
+}
+
+.meadow-stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  height: 30px;
+  margin-left: -2px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #6D9F71 0%, #4A7A4E 100%);
+  z-index: 0;
+}
+
+.meadow-flower svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.meadow-flower--animal svg {
+  margin-bottom: 6px;
+  filter: drop-shadow(0 4px 8px rgba(74, 122, 78, 0.16));
+}
+
+@keyframes paradeBob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-9px) rotate(4deg); }
+}
+
+@media (max-width: 560px) {
+  .meadow-strip {
+    gap: 0.65rem 0.35rem;
+    max-width: 19rem;
+  }
+
+  .meadow-flower--animal {
+    width: 54px;
+    height: 62px;
+  }
+
+  .meadow-flower--tiny-flower {
+    width: 42px;
+    height: 62px;
+  }
+}
+
+.meadow-grass-wave {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc(100% + 2rem);
+  height: 44px;
+  margin: -2.1rem -1rem 0.75rem;
+  pointer-events: none;
+}
+
+.meadow-flower:hover {
+  transform: scale(1.12) rotate(5deg);
+}
+
+.meadow-flower.is-bouncing {
+  animation: meadowBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes meadowSway {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes meadowBounce {
+  0% { transform: scale(1) translateY(0); }
+  45% { transform: scale(1.18) translateY(-10px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.meadow-footer-note {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+/* Toast Notification (kept mounted for reliable aria-live announcements) */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 1rem;
+  transform: translate(-50%, -12px);
+  z-index: 70;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(74, 51, 56, 0.28);
+  white-space: nowrap;
+  max-width: calc(100vw - 2rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Floating Compact Toolbar */
+.floating-toolbar {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-floral);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.tool-pill.is-playing {
+  background: var(--rose-pale);
+  border-color: var(--rose-soft);
+}
+
+@media (max-width: 479px) {
+  .floating-toolbar {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .tool-pill {
+    padding: 0.52rem 0.72rem;
+    font-size: 0.78rem;
+    gap: 0.3rem;
+  }
+
+  .tool-icon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.tool-pill:hover {
+  transform: translateY(-2px);
+  background: var(--rose-pale);
+}
+
+.tool-pill--primary {
+  background: var(--rose-primary);
+  border-color: var(--rose-primary);
+  color: #FFFFFF;
+}
+
+.tool-pill--primary:hover {
+  background: var(--rose-hover);
+  border-color: var(--rose-hover);
+}
+
+.tool-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* Mini YouTube Music Player Dock */
+.music-dock {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.5rem;
+  z-index: 49;
+  width: min(calc(100vw - 2rem), 280px);
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid var(--border-floral);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.music-dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--bg-blush);
+  border-bottom: 1.5px solid var(--border-floral);
+}
+
+.music-dock-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.music-eq span {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--rose-primary);
+  transform-origin: center bottom;
+}
+
+.music-dock.is-playing .music-eq span {
+  animation: eqBounce 0.75s ease-in-out infinite alternate;
+}
+
+.music-dock.is-playing .music-eq span:nth-child(2) {
+  animation-delay: 0.2s;
+  height: 10px;
+}
+
+.music-dock.is-playing .music-eq span:nth-child(3) {
+  animation-delay: 0.4s;
+  height: 7px;
+}
+
+@keyframes eqBounce {
+  0% { transform: scaleY(0.35); }
+  100% { transform: scaleY(1.25); }
+}
+
+.music-dock-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.music-dock-song {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-dock-artist {
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-dock-min {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-floral);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.music-dock-min:hover {
+  background: var(--rose-pale);
+}
+
+.music-player-body {
+  padding: 0.65rem 0.75rem;
+  background: var(--surface-card);
+}
+
+/* Safe to hide body: <audio> sits outside .music-player-body so music keeps playing */
+.music-dock.is-minimized .music-player-body {
+  display: none;
+}
+
+.music-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.music-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-floral);
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.music-icon-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.music-icon-btn:hover {
+  transform: scale(1.06);
+  background: var(--rose-pale);
+}
+
+.music-icon-btn--play {
+  background: var(--rose-primary);
+  border-color: var(--rose-primary);
+  color: #FFFFFF;
+}
+
+.music-icon-btn--play:hover {
+  background: var(--rose-hover);
+  border-color: var(--rose-hover);
+}
+
+.music-progress-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.music-seek {
+  width: 100%;
+  height: 6px;
+  margin: 0;
+  accent-color: var(--rose-primary);
+  cursor: pointer;
+}
+
+.music-time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-file-note {
+  margin: 0.5rem 0 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-butter);
+  border: 1px dashed #F2C96B;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 479px) {
+  .music-dock {
+    bottom: 4rem;
+    right: 0.75rem;
+    width: min(calc(100vw - 1.5rem), 264px);
+  }
+}
+
+/* Native Customize Dialog */
+.customize-dialog {
+  width: min(calc(100vw - 2rem), 30rem);
+  padding: 0;
+  border: 2px solid var(--border-floral);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  box-shadow: 0 20px 50px rgba(74, 51, 56, 0.2);
+}
+
+.customize-dialog::backdrop {
+  background: rgba(74, 51, 56, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-inner {
+  padding: 1.5rem;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.dialog-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-floral);
+  background: var(--bg-cream);
+  color: var(--ink-primary);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog-close:hover {
+  background: var(--rose-pale);
+}
+
+.dialog-desc {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--border-floral);
+  border-radius: var(--radius-sm);
+  background: var(--bg-cream);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.dialog-feedback {
+  margin: 0.75rem 0 0;
+  min-height: 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--leaf-deep);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sway-slow,
+  .sway-mid,
+  .sway-slow-alt,
+  .overlay-corner,
+  .envelope-sparkle,
+  .envelope-btn,
+  .envelope-shadow,
+  .wax-seal,
+  .wax-seal::after,
+  .hero-butterfly,
+  .hero-butterfly .butterfly-wings,
+  .bunting-buddy,
+  .hero-buddy,
+  .hero-corner,
+  .cake-cheer-animal,
+  .cake-stage.is-cheering .cake-cheer-animal,
+  .hero-name,
+  .btn-primary::after,
+  .bunny-pet-btn,
+  .bunny-pet-btn.is-jumping,
+  .bunny-float,
+  .bunny-ears,
+  .flame,
+  .flame::before,
+  .candle-btn.is-blown .smoke,
+  .candle-btn.is-blown .smoke::before,
+  .candle-btn.is-blown .smoke::after,
+  .cake-visual.is-celebrating,
+  .cake-status.is-celebrate,
+  .letter-flower,
+  .letter-animal,
+  .letter-sparkle,
+  .wish-flower-visual,
+  .wish-flower-card.is-bloomed .wish-flower-visual,
+  .wish-flower-card.is-bloomed .wish-flower-visual::after,
+  .click-bloom,
+  .click-bloom-companion,
+  .meadow-flower,
+  .meadow-butterfly,
+  .bouquet-flower-pop,
+  .bouquet-preview.is-wiggling,
+  .music-eq span {
+    animation: none !important;
+  }
+
+  .hero-card.is-waiting-reveal .hero-reveal,
+  body.reveal-ready .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .wish-flower-card.is-bloomed .wish-flower-visual {
+    transform: scale(1.06) rotate(0deg);
+  }
+
+  .btn,
+  .wish-flower-card,
+  .wish-flower-visual,
+  .wish-complete-banner,
+  .envelope-btn,
+  .envelope-flap,
+  .envelope-letter-peek,
+  .envelope-overlay,
+  .candle-btn,
+  .picker-btn,
+  .tool-pill,
+  .wax-seal,
+  .toast {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Inline SVG Kawaii Animal & Light Botanical Symbol Library (must NOT use display: none so gradients render) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="grad-sakura" cx="50%" cy="62%" r="60%">
+        <stop offset="0%" stop-color="#FFE3EC"/>
+        <stop offset="68%" stop-color="#F9A8C4"/>
+        <stop offset="100%" stop-color="#EF7FA6"/>
+      </radialGradient>
+      <radialGradient id="grad-daisy-center" cx="38%" cy="35%" r="68%">
+        <stop offset="0%" stop-color="#FFF29C"/>
+        <stop offset="65%" stop-color="#FFD54F"/>
+        <stop offset="100%" stop-color="#F0A52B"/>
+      </radialGradient>
+      <radialGradient id="grad-forget" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="#DDF0FF"/>
+        <stop offset="72%" stop-color="#8EC7FA"/>
+        <stop offset="100%" stop-color="#5DA3EC"/>
+      </radialGradient>
+      <linearGradient id="grad-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#A6CFA2"/>
+        <stop offset="100%" stop-color="#5D9264"/>
+      </linearGradient>
+      <linearGradient id="grad-wicker-back" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ECC79C"/>
+        <stop offset="100%" stop-color="#D2A26E"/>
+      </linearGradient>
+      <linearGradient id="grad-wicker-front" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F7DFC0"/>
+        <stop offset="100%" stop-color="#E3BA8A"/>
+      </linearGradient>
+      <linearGradient id="grad-cake-cream" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFDFB"/>
+        <stop offset="100%" stop-color="#FFEBF1"/>
+      </linearGradient>
+      <linearGradient id="grad-cake-pink" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFD4E1"/>
+        <stop offset="100%" stop-color="#F8A8C2"/>
+      </linearGradient>
+      <linearGradient id="grad-icing" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFF1F5"/>
+      </linearGradient>
+      <linearGradient id="grad-bunting-pink" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFD6E4"/>
+        <stop offset="100%" stop-color="#F8A6C2"/>
+      </linearGradient>
+      <linearGradient id="grad-bunting-butter" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFF3C4"/>
+        <stop offset="100%" stop-color="#FFD966"/>
+      </linearGradient>
+      <linearGradient id="grad-bunting-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#DDF0FF"/>
+        <stop offset="100%" stop-color="#9BD0FB"/>
+      </linearGradient>
+      <linearGradient id="grad-bunting-mint" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#DDF5E2"/>
+        <stop offset="100%" stop-color="#9FD9AE"/>
+      </linearGradient>
+    </defs>
+
+    <!-- ======== 8 HANDCRAFTED KAWAII ANIMALS ======== -->
+
+    <!-- 1. Bunny (White round bunny, floppy pink-lined ears, holding a mini heart) -->
+    <symbol id="animal-bunny" viewBox="0 0 100 100">
+      <!-- Floppy Ears -->
+      <ellipse cx="32" cy="24" rx="11" ry="20" transform="rotate(-18 32 24)" fill="#FFFFFF" stroke="#D8B6C2" stroke-width="2.6"/>
+      <ellipse cx="33" cy="25" rx="6" ry="13" transform="rotate(-18 33 25)" fill="#FFC2D6"/>
+      <ellipse cx="68" cy="23" rx="11" ry="20" transform="rotate(20 68 23)" fill="#FFFFFF" stroke="#D8B6C2" stroke-width="2.6"/>
+      <ellipse cx="67" cy="24" rx="6" ry="13" transform="rotate(20 67 24)" fill="#FFC2D6"/>
+      <!-- Chubby Body -->
+      <ellipse cx="50" cy="79" rx="25" ry="17" fill="#FFFFFF" stroke="#D8B6C2" stroke-width="2.6"/>
+      <!-- Round Head -->
+      <ellipse cx="50" cy="52" rx="30" ry="25" fill="#FFFFFF" stroke="#D8B6C2" stroke-width="2.6"/>
+      <!-- Sparkling Eyes -->
+      <circle cx="38" cy="50" r="4.2" fill="#4A3338"/>
+      <circle cx="36.6" cy="48.5" r="1.5" fill="#FFFFFF"/>
+      <circle cx="39.4" cy="51.2" r="0.8" fill="#FFFFFF"/>
+      <circle cx="62" cy="50" r="4.2" fill="#4A3338"/>
+      <circle cx="60.6" cy="48.5" r="1.5" fill="#FFFFFF"/>
+      <circle cx="63.4" cy="51.2" r="0.8" fill="#FFFFFF"/>
+      <!-- Rosy Cheeks -->
+      <ellipse cx="30" cy="57" rx="6.5" ry="3.8" fill="#FFB2CA" opacity="0.82"/>
+      <ellipse cx="70" cy="57" rx="6.5" ry="3.8" fill="#FFB2CA" opacity="0.82"/>
+      <!-- Tiny Nose & Smile -->
+      <path d="M46.5,55 Q50,52.8 53.5,55 Q50,58.6 46.5,55 Z" fill="#F07AA1"/>
+      <path d="M44,59.5 Q47,63.5 50,59.5 Q53,63.5 56,59.5" fill="none" stroke="#4A3338" stroke-width="2" stroke-linecap="round"/>
+      <!-- Mini Heart held by paws -->
+      <path d="M50,86 C42,80 37,74 41.5,69.5 C44.5,66.5 48,68 50,71 C52,68 55.5,66.5 58.5,69.5 C63,74 58,80 50,86 Z" fill="#F472B6" stroke="#C63866" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="44" cy="72" r="1.5" fill="#FFE0EE" opacity="0.9"/>
+      <!-- Cute Little Paws -->
+      <ellipse cx="38" cy="76" rx="7.5" ry="5.5" fill="#FFFFFF" stroke="#D8B6C2" stroke-width="2.2"/>
+      <ellipse cx="62" cy="76" rx="7.5" ry="5.5" fill="#FFFFFF" stroke="#D8B6C2" stroke-width="2.2"/>
+    </symbol>
+
+    <!-- 2. Cat (Cream/peach tabby kitten, pointy pink ears, forehead stripes, whiskers) -->
+    <symbol id="animal-cat" viewBox="0 0 100 100">
+      <!-- Cute curled tail -->
+      <path d="M72,82 Q88,80 86,66 Q84,58 78,63" fill="none" stroke="#F8C69D" stroke-width="7" stroke-linecap="round"/>
+      <path d="M72,82 Q88,80 86,66 Q84,58 78,63" fill="none" stroke="#C78A62" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <!-- Pointy Ears -->
+      <path d="M22,42 L18,16 Q20,12 24,14 L40,28 Z" fill="#FFE2C8" stroke="#C9916B" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M25,36 L23,22 L34,30 Z" fill="#FFB8CE"/>
+      <path d="M78,42 L82,16 Q80,12 76,14 L60,28 Z" fill="#FFE2C8" stroke="#C9916B" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M75,36 L77,22 L66,30 Z" fill="#FFB8CE"/>
+      <!-- Body -->
+      <ellipse cx="50" cy="79" rx="24" ry="16" fill="#FFEAD8" stroke="#C9916B" stroke-width="2.5"/>
+      <!-- Round Head -->
+      <ellipse cx="50" cy="52" rx="31" ry="26" fill="#FFEAD8" stroke="#C9916B" stroke-width="2.5"/>
+      <!-- Tabby Forehead Stripes -->
+      <g stroke="#E39D6B" stroke-width="3.2" stroke-linecap="round">
+        <line x1="50" y1="28" x2="50" y2="36"/>
+        <line x1="41" y1="30" x2="43" y2="37"/>
+        <line x1="59" y1="30" x2="57" y2="37"/>
+      </g>
+      <!-- Side Tabby Cheek Marks -->
+      <g stroke="#E39D6B" stroke-width="2" stroke-linecap="round" opacity="0.8">
+        <line x1="16" y1="50" x2="25" y2="52"/>
+        <line x1="15" y1="57" x2="25" y2="56"/>
+        <line x1="84" y1="50" x2="75" y2="52"/>
+        <line x1="85" y1="57" x2="75" y2="56"/>
+      </g>
+      <!-- Eyes -->
+      <circle cx="38" cy="50" r="4.3" fill="#4A3338"/>
+      <circle cx="36.6" cy="48.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="62" cy="50" r="4.3" fill="#4A3338"/>
+      <circle cx="60.6" cy="48.4" r="1.5" fill="#FFFFFF"/>
+      <!-- Cheeks -->
+      <ellipse cx="30" cy="57" rx="6.2" ry="3.5" fill="#FFAEC5" opacity="0.82"/>
+      <ellipse cx="70" cy="57" rx="6.2" ry="3.5" fill="#FFAEC5" opacity="0.82"/>
+      <!-- Nose & Cat Smile -->
+      <path d="M47,54.5 Q50,52.5 53,54.5 Q50,58 47,54.5 Z" fill="#F080A0"/>
+      <path d="M43.5,58.5 Q46.8,63 50,58.5 Q53.2,63 56.5,58.5" fill="none" stroke="#4A3338" stroke-width="2" stroke-linecap="round"/>
+      <!-- Tiny Paws -->
+      <ellipse cx="40" cy="84" rx="7" ry="5" fill="#FFF7EF" stroke="#C9916B" stroke-width="2"/>
+      <ellipse cx="60" cy="84" rx="7" ry="5" fill="#FFF7EF" stroke="#C9916B" stroke-width="2"/>
+    </symbol>
+
+    <!-- 3. Bear (Honey-caramel teddy bear, round ears, cream snout, rosy bow tie) -->
+    <symbol id="animal-bear" viewBox="0 0 100 100">
+      <!-- Round Ears -->
+      <circle cx="25" cy="28" r="12" fill="#D49A6A" stroke="#9B663E" stroke-width="2.6"/>
+      <circle cx="25" cy="28" r="6.8" fill="#F5D3B3"/>
+      <circle cx="75" cy="28" r="12" fill="#D49A6A" stroke="#9B663E" stroke-width="2.6"/>
+      <circle cx="75" cy="28" r="6.8" fill="#F5D3B3"/>
+      <!-- Plump Body -->
+      <ellipse cx="50" cy="79" rx="25" ry="17" fill="#D49A6A" stroke="#9B663E" stroke-width="2.6"/>
+      <ellipse cx="50" cy="82" rx="14" ry="11" fill="#F8E3CE"/>
+      <!-- Round Head -->
+      <ellipse cx="50" cy="50" rx="31" ry="26" fill="#DDA473" stroke="#9B663E" stroke-width="2.6"/>
+      <!-- Cream Snout -->
+      <ellipse cx="50" cy="57" rx="13" ry="10" fill="#FFF1E2" stroke="#C7966F" stroke-width="1.5"/>
+      <!-- Eyes -->
+      <circle cx="36" cy="46" r="4.1" fill="#4A3338"/>
+      <circle cx="34.6" cy="44.5" r="1.4" fill="#FFFFFF"/>
+      <circle cx="64" cy="46" r="4.1" fill="#4A3338"/>
+      <circle cx="62.6" cy="44.5" r="1.4" fill="#FFFFFF"/>
+      <!-- Blush Cheeks -->
+      <ellipse cx="28" cy="54" rx="6.2" ry="3.5" fill="#FF9EB8" opacity="0.78"/>
+      <ellipse cx="72" cy="54" rx="6.2" ry="3.5" fill="#FF9EB8" opacity="0.78"/>
+      <!-- Nose & Smile -->
+      <ellipse cx="50" cy="54" rx="4.2" ry="3" fill="#5A392C"/>
+      <path d="M44.5,59 Q47.5,63 50,59 Q52.5,63 55.5,59" fill="none" stroke="#5A392C" stroke-width="2" stroke-linecap="round"/>
+      <!-- Rosy Bow Tie -->
+      <g transform="translate(50,73)">
+        <path d="M0,0 C-9,-7 -16,-2 -13,5 C-10,9 -4,5 0,2 Z" fill="#F472B6" stroke="#C63866" stroke-width="1.6"/>
+        <path d="M0,0 C9,-7 16,-2 13,5 C10,9 4,5 0,2 Z" fill="#F472B6" stroke="#C63866" stroke-width="1.6"/>
+        <circle r="4" fill="#FFD1E0" stroke="#C63866" stroke-width="1.5"/>
+      </g>
+      <!-- Paws -->
+      <ellipse cx="32" cy="83" rx="6.5" ry="5" fill="#DDA473" stroke="#9B663E" stroke-width="2"/>
+      <ellipse cx="68" cy="83" rx="6.5" ry="5" fill="#DDA473" stroke="#9B663E" stroke-width="2"/>
+    </symbol>
+
+    <!-- 4. Shiba Inu (Plump golden Shiba puppy, white cheeks/eyebrows, mini birthday party hat) -->
+    <symbol id="animal-shiba" viewBox="0 0 100 100">
+      <!-- Ears -->
+      <path d="M22,42 L18,19 Q20,15 26,18 L39,30 Z" fill="#E8A44D" stroke="#A66A25" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M25,36 L23,24 L34,31 Z" fill="#FFF3DC"/>
+      <path d="M78,42 L82,19 Q80,15 74,18 L61,30 Z" fill="#E8A44D" stroke="#A66A25" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M75,36 L77,24 L66,31 Z" fill="#FFF3DC"/>
+      <!-- Body -->
+      <ellipse cx="50" cy="81" rx="24" ry="15" fill="#E8A44D" stroke="#A66A25" stroke-width="2.5"/>
+      <ellipse cx="50" cy="84" rx="14" ry="10" fill="#FFF8EC"/>
+      <!-- Head -->
+      <ellipse cx="50" cy="54" rx="31" ry="25" fill="#EFA84E" stroke="#A66A25" stroke-width="2.5"/>
+      <!-- White Shiba Face Mask -->
+      <path d="M22,58 C22,47 36,46 44,54 C46,56 48,51 50,51 C52,51 54,56 56,54 C64,46 78,47 78,58 C78,72 64,77 50,77 C36,77 22,72 22,58 Z" fill="#FFF9F0"/>
+      <!-- White Eyebrow Dots -->
+      <ellipse cx="38" cy="43" rx="4.2" ry="2.6" fill="#FFF9F0"/>
+      <ellipse cx="62" cy="43" rx="4.2" ry="2.6" fill="#FFF9F0"/>
+      <!-- Sparkling Eyes -->
+      <circle cx="38" cy="52" r="4.1" fill="#4A3338"/>
+      <circle cx="36.6" cy="50.5" r="1.4" fill="#FFFFFF"/>
+      <circle cx="62" cy="52" r="4.1" fill="#4A3338"/>
+      <circle cx="60.6" cy="50.5" r="1.4" fill="#FFFFFF"/>
+      <!-- Rosy Cheeks -->
+      <ellipse cx="29" cy="60" rx="6" ry="3.5" fill="#FF9EB8" opacity="0.82"/>
+      <ellipse cx="71" cy="60" rx="6" ry="3.5" fill="#FF9EB8" opacity="0.82"/>
+      <!-- Nose & Happy Open Smile -->
+      <ellipse cx="50" cy="57" rx="3.8" ry="2.8" fill="#4A3338"/>
+      <path d="M43,62.5 Q50,69 57,62.5" fill="#FF8FA8" stroke="#4A3338" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Mini Birthday Party Hat -->
+      <path d="M40,29 L50,6 L60,29 Z" fill="#90CAF9" stroke="#3B82F6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M44,21 L56,21" stroke="#FFF176" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M47,14 L53,14" stroke="#F472B6" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="50" cy="6" r="4" fill="#FFD54F" stroke="#E09A19" stroke-width="1.4"/>
+      <!-- Paws -->
+      <ellipse cx="38" cy="86" rx="7" ry="4.8" fill="#FFF9F0" stroke="#A66A25" stroke-width="2"/>
+      <ellipse cx="62" cy="86" rx="7" ry="4.8" fill="#FFF9F0" stroke="#A66A25" stroke-width="2"/>
+    </symbol>
+
+    <!-- 5. Panda (Round white panda, charcoal ears & eye patches, holding a golden star) -->
+    <symbol id="animal-panda" viewBox="0 0 100 100">
+      <!-- Charcoal Ears -->
+      <circle cx="25" cy="28" r="11.5" fill="#4E474C" stroke="#322C30" stroke-width="2.2"/>
+      <circle cx="75" cy="28" r="11.5" fill="#4E474C" stroke="#322C30" stroke-width="2.2"/>
+      <!-- Body -->
+      <ellipse cx="50" cy="80" rx="25" ry="16" fill="#FFFFFF" stroke="#BDB2B8" stroke-width="2.5"/>
+      <ellipse cx="50" cy="80" rx="22" ry="8" fill="#4E474C"/>
+      <!-- Round Head -->
+      <ellipse cx="50" cy="50" rx="31" ry="26" fill="#FFFFFF" stroke="#BDB2B8" stroke-width="2.5"/>
+      <!-- Charcoal Eye Patches -->
+      <ellipse cx="36" cy="50" rx="9.5" ry="11" transform="rotate(-18 36 50)" fill="#4E474C"/>
+      <ellipse cx="64" cy="50" rx="9.5" ry="11" transform="rotate(18 64 50)" fill="#4E474C"/>
+      <!-- Sparkling Eyes -->
+      <circle cx="37" cy="49" r="3.9" fill="#FFFFFF"/>
+      <circle cx="37.4" cy="49.2" r="2.3" fill="#2A2226"/>
+      <circle cx="36.2" cy="47.8" r="1.2" fill="#FFFFFF"/>
+      <circle cx="63" cy="49" r="3.9" fill="#FFFFFF"/>
+      <circle cx="62.6" cy="49.2" r="2.3" fill="#2A2226"/>
+      <circle cx="61.6" cy="47.8" r="1.2" fill="#FFFFFF"/>
+      <!-- Rosy Cheeks -->
+      <ellipse cx="26" cy="58" rx="6" ry="3.5" fill="#FFAEC5" opacity="0.82"/>
+      <ellipse cx="74" cy="58" rx="6" ry="3.5" fill="#FFAEC5" opacity="0.82"/>
+      <!-- Nose & Smile -->
+      <ellipse cx="50" cy="56" rx="3.8" ry="2.6" fill="#322C30"/>
+      <path d="M44.5,60 Q47.2,63.5 50,60 Q52.8,63.5 55.5,60" fill="none" stroke="#322C30" stroke-width="2" stroke-linecap="round"/>
+      <!-- Golden Star Held -->
+      <path d="M50,67 L53.6,74.4 L61.8,75.6 L55.8,81.4 L57.2,89.6 L50,85.6 L42.8,89.6 L44.2,81.4 L38.2,75.6 L46.4,74.4 Z" fill="#FFD54F" stroke="#D99414" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="48" cy="76" r="1.6" fill="#FFFDE7"/>
+      <!-- Cute Charcoal Paws -->
+      <ellipse cx="36" cy="79" rx="6.5" ry="5" fill="#4E474C"/>
+      <ellipse cx="64" cy="79" rx="6.5" ry="5" fill="#4E474C"/>
+    </symbol>
+
+    <!-- 6. Capybara (Chubby warm brown capybara, peaceful happy eyes, orange tangerine on head) -->
+    <symbol id="animal-capybara" viewBox="0 0 100 100">
+      <!-- Tiny Rounded Ears -->
+      <ellipse cx="28" cy="34" rx="7" ry="6" transform="rotate(-24 28 34)" fill="#BA8559" stroke="#805330" stroke-width="2.4"/>
+      <ellipse cx="72" cy="34" rx="7" ry="6" transform="rotate(24 72 34)" fill="#BA8559" stroke="#805330" stroke-width="2.4"/>
+      <!-- Plump Loaf Body -->
+      <ellipse cx="50" cy="79" rx="28" ry="17" fill="#C99468" stroke="#805330" stroke-width="2.5"/>
+      <!-- Rounded Rectangular Head -->
+      <rect x="19" y="32" width="62" height="44" rx="21" fill="#C99468" stroke="#805330" stroke-width="2.5"/>
+      <!-- Lighter Broad Snout -->
+      <ellipse cx="50" cy="60" rx="18" ry="12" fill="#E3B994" opacity="0.9"/>
+      <!-- Peaceful Happy Curved Eyes -->
+      <path d="M31,49 Q36,44 41,49" fill="none" stroke="#4A3338" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M59,49 Q64,44 69,49" fill="none" stroke="#4A3338" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Soft Blush -->
+      <ellipse cx="27" cy="56" rx="5.5" ry="3.2" fill="#FF9EB8" opacity="0.65"/>
+      <ellipse cx="73" cy="56" rx="5.5" ry="3.2" fill="#FF9EB8" opacity="0.65"/>
+      <!-- Nostrils & Serene Y-Mouth -->
+      <ellipse cx="43.5" cy="57" rx="2.4" ry="1.8" fill="#633D22"/>
+      <ellipse cx="56.5" cy="57" rx="2.4" ry="1.8" fill="#633D22"/>
+      <path d="M50,59.5 L50,64 M45.5,64 Q50,67.5 54.5,64" fill="none" stroke="#633D22" stroke-width="2" stroke-linecap="round"/>
+      <!-- Bright Orange Tangerine perched on head! -->
+      <ellipse cx="50" cy="24" rx="11" ry="9" fill="#FF9838" stroke="#C96412" stroke-width="2"/>
+      <ellipse cx="46" cy="21" rx="3" ry="1.8" fill="#FFD199" opacity="0.85"/>
+      <path d="M50,15 Q56,8 63,13 Q57,17 50,15 Z" fill="#6BB069" stroke="#3E7A3D" stroke-width="1.3" stroke-linejoin="round"/>
+      <line x1="50" y1="15" x2="50" y2="11" stroke="#5A392C" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Tiny Paws -->
+      <ellipse cx="36" cy="88" rx="6.5" ry="4.5" fill="#BA8559" stroke="#805330" stroke-width="2"/>
+      <ellipse cx="64" cy="88" rx="6.5" ry="4.5" fill="#BA8559" stroke="#805330" stroke-width="2"/>
+    </symbol>
+
+    <!-- 7. Duckling (Plump butter-yellow duckling, orange beak, head tuft, waving wings) -->
+    <symbol id="animal-duck" viewBox="0 0 100 100">
+      <!-- Cute Little Head Tuft -->
+      <path d="M48,22 Q44,10 52,13 Q56,8 57,22" fill="#FFE885" stroke="#D19C26" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Tiny Waving Wings -->
+      <ellipse cx="20" cy="68" rx="10" ry="6.5" transform="rotate(-38 20 68)" fill="#FFE066" stroke="#D19C26" stroke-width="2.4"/>
+      <ellipse cx="80" cy="66" rx="10" ry="6.5" transform="rotate(42 80 66)" fill="#FFE066" stroke="#D19C26" stroke-width="2.4"/>
+      <!-- Orange Feet -->
+      <ellipse cx="39" cy="91" rx="8.5" ry="4.2" fill="#FF9838" stroke="#C96412" stroke-width="2"/>
+      <ellipse cx="61" cy="91" rx="8.5" ry="4.2" fill="#FF9838" stroke="#C96412" stroke-width="2"/>
+      <!-- Round Plump Body & Head -->
+      <ellipse cx="50" cy="72" rx="28" ry="20" fill="#FFE885" stroke="#D19C26" stroke-width="2.5"/>
+      <ellipse cx="50" cy="46" rx="26" ry="23" fill="#FFF0A6" stroke="#D19C26" stroke-width="2.5"/>
+      <!-- Sparkling Eyes -->
+      <circle cx="38" cy="44" r="4.1" fill="#4A3338"/>
+      <circle cx="36.6" cy="42.5" r="1.4" fill="#FFFFFF"/>
+      <circle cx="62" cy="44" r="4.1" fill="#4A3338"/>
+      <circle cx="60.6" cy="42.5" r="1.4" fill="#FFFFFF"/>
+      <!-- Rosy Cheeks -->
+      <ellipse cx="30" cy="51" rx="6" ry="3.5" fill="#FF9EB8" opacity="0.82"/>
+      <ellipse cx="70" cy="51" rx="6" ry="3.5" fill="#FF9EB8" opacity="0.82"/>
+      <!-- Cute Orange Beak -->
+      <ellipse cx="50" cy="52" rx="8.5" ry="5.5" fill="#FF9A3E" stroke="#C96412" stroke-width="1.8"/>
+      <path d="M44,52 Q50,55.5 56,52" fill="none" stroke="#B8560B" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Soft Belly Highlight -->
+      <ellipse cx="50" cy="76" rx="15" ry="10" fill="#FFF8CE" opacity="0.85"/>
+    </symbol>
+
+    <!-- 8. Penguin (Round pastel sky-blue & white baby penguin wearing a cozy pink scarf) -->
+    <symbol id="animal-penguin" viewBox="0 0 100 100">
+      <!-- Tiny Flippers -->
+      <ellipse cx="18" cy="64" rx="8" ry="15" transform="rotate(24 18 64)" fill="#8EC5F0" stroke="#4F88B8" stroke-width="2.4"/>
+      <ellipse cx="82" cy="64" rx="8" ry="15" transform="rotate(-24 82 64)" fill="#8EC5F0" stroke="#4F88B8" stroke-width="2.4"/>
+      <!-- Orange Feet -->
+      <ellipse cx="39" cy="91" rx="8.5" ry="4.2" fill="#FFAD5C" stroke="#C97324" stroke-width="2"/>
+      <ellipse cx="61" cy="91" rx="8.5" ry="4.2" fill="#FFAD5C" stroke="#C97324" stroke-width="2"/>
+      <!-- Round Pastel Sky Body -->
+      <ellipse cx="50" cy="56" rx="31" ry="36" fill="#9ED1FA" stroke="#4F88B8" stroke-width="2.5"/>
+      <!-- White Heart-Shaped Face & Belly -->
+      <path d="M50,36 C41,28 28,33 28,45 C28,53 33,57 36,59 C29,66 29,82 50,86 C71,82 71,66 64,59 C67,57 72,53 72,45 C72,33 59,28 50,36 Z" fill="#FFFFFF"/>
+      <!-- Sparkling Eyes -->
+      <circle cx="38" cy="45" r="4.1" fill="#4A3338"/>
+      <circle cx="36.6" cy="43.5" r="1.4" fill="#FFFFFF"/>
+      <circle cx="62" cy="45" r="4.1" fill="#4A3338"/>
+      <circle cx="60.6" cy="43.5" r="1.4" fill="#FFFFFF"/>
+      <!-- Rosy Cheeks -->
+      <ellipse cx="30" cy="52" rx="5.5" ry="3.2" fill="#FFB2CA" opacity="0.82"/>
+      <ellipse cx="70" cy="52" rx="5.5" ry="3.2" fill="#FFB2CA" opacity="0.82"/>
+      <!-- Tiny Beak -->
+      <path d="M44,50 Q50,46 56,50 Q50,56.5 44,50 Z" fill="#FFB14A" stroke="#CC771B" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Cozy Pink Scarf -->
+      <path d="M24,60 Q50,69 76,60 L75,69 Q50,78 25,69 Z" fill="#F8A1BE" stroke="#C64774" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M58,66 L64,84 L55,86 L51,69 Z" fill="#F48FB1" stroke="#C64774" stroke-width="1.8" stroke-linejoin="round"/>
+      <line x1="36" y1="64" x2="36" y2="71" stroke="#FFD6E4" stroke-width="2.2"/>
+      <line x1="46" y1="67" x2="46" y2="73" stroke="#FFD6E4" stroke-width="2.2"/>
+    </symbol>
+
+    <!-- Companion mini stickers for click-anywhere pop -->
+    <symbol id="mini-heart" viewBox="0 0 100 100">
+      <path d="M50,86 C20,66 10,44 22,26 C32,12 46,18 50,28 C54,18 68,12 78,26 C90,44 80,66 50,86 Z" fill="#F472B6" stroke="#C63866" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="32" cy="34" r="5" fill="#FFE0EE" opacity="0.85"/>
+    </symbol>
+    <symbol id="mini-star" viewBox="0 0 100 100">
+      <path d="M50,10 L61,36 L89,39 L67,58 L74,86 L50,71 L26,86 L33,58 L11,39 L39,36 Z" fill="#FFD54F" stroke="#D99414" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="42" cy="38" r="5" fill="#FFFDE7" opacity="0.9"/>
+    </symbol>
+
+    <!-- ======== LIGHT BOTANICAL ACCENTS (4 symbols kept subtle) ======== -->
+
+    <!-- Sakura (Cherry Blossom) -->
+    <symbol id="flower-sakura" viewBox="0 0 100 100">
+      <g transform="translate(50,50)">
+        <path d="M0,-6 C-12,-14 -16,-36 -5,-44 C-1,-46 0,-39 0,-39 C0,-39 1,-46 5,-44 C16,-36 12,-14 0,-6 Z" fill="url(#grad-sakura)" stroke="#E36E95" stroke-width="1.4" stroke-linejoin="round" transform="rotate(0)"/>
+        <path d="M0,-6 C-12,-14 -16,-36 -5,-44 C-1,-46 0,-39 0,-39 C0,-39 1,-46 5,-44 C16,-36 12,-14 0,-6 Z" fill="url(#grad-sakura)" stroke="#E36E95" stroke-width="1.4" stroke-linejoin="round" transform="rotate(72)"/>
+        <path d="M0,-6 C-12,-14 -16,-36 -5,-44 C-1,-46 0,-39 0,-39 C0,-39 1,-46 5,-44 C16,-36 12,-14 0,-6 Z" fill="url(#grad-sakura)" stroke="#E36E95" stroke-width="1.4" stroke-linejoin="round" transform="rotate(144)"/>
+        <path d="M0,-6 C-12,-14 -16,-36 -5,-44 C-1,-46 0,-39 0,-39 C0,-39 1,-46 5,-44 C16,-36 12,-14 0,-6 Z" fill="url(#grad-sakura)" stroke="#E36E95" stroke-width="1.4" stroke-linejoin="round" transform="rotate(216)"/>
+        <path d="M0,-6 C-12,-14 -16,-36 -5,-44 C-1,-46 0,-39 0,-39 C0,-39 1,-46 5,-44 C16,-36 12,-14 0,-6 Z" fill="url(#grad-sakura)" stroke="#E36E95" stroke-width="1.4" stroke-linejoin="round" transform="rotate(288)"/>
+        <circle r="10" fill="#F9B2C9" opacity="0.7"/>
+        <circle r="5" fill="#FFE680"/>
+      </g>
+    </symbol>
+
+    <!-- Daisy (Cúc Họa Mi) -->
+    <symbol id="flower-daisy" viewBox="0 0 100 100">
+      <g transform="translate(50,50)">
+        <g fill="#FFF8FA" stroke="#D5B7C3" stroke-width="1.4">
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(0)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(36)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(108)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(252)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(288)"/>
+          <ellipse cx="0" cy="-27" rx="8.5" ry="18" transform="rotate(324)"/>
+        </g>
+        <circle r="15.5" fill="url(#grad-daisy-center)" stroke="#E4A82B" stroke-width="1.4"/>
+        <circle cx="-4.5" cy="-2" r="1.5" fill="#6D4428"/>
+        <circle cx="4.5" cy="-2" r="1.5" fill="#6D4428"/>
+        <path d="M-3,3 Q0,6 3,3" fill="none" stroke="#6D4428" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <!-- Forget-me-not (Lưu Ly) -->
+    <symbol id="flower-forget" viewBox="0 0 100 100">
+      <g transform="translate(50,50)">
+        <g fill="url(#grad-forget)" stroke="#4A8ED6" stroke-width="1.4">
+          <circle cx="0" cy="-23" r="16.5"/>
+          <circle cx="22" cy="-7" r="16.5"/>
+          <circle cx="13.5" cy="19" r="16.5"/>
+          <circle cx="-13.5" cy="19" r="16.5"/>
+          <circle cx="-22" cy="-7" r="16.5"/>
+        </g>
+        <circle r="11" fill="#FFF9DC"/>
+        <circle r="7.5" fill="#FFD54F" stroke="#E0A52A" stroke-width="1.2"/>
+      </g>
+    </symbol>
+
+    <!-- Botanical Leaf Sprig -->
+    <symbol id="leaf-sprig" viewBox="0 0 100 100">
+      <path d="M18,90 Q40,56 76,14" fill="none" stroke="#538559" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M64,26 C64,12 78,6 88,8 C86,20 76,30 64,26 Z" fill="url(#grad-leaf)" stroke="#48774C" stroke-width="1.3"/>
+      <path d="M52,44 C36,42 26,30 26,18 C38,20 48,30 52,44 Z" fill="url(#grad-leaf)" stroke="#48774C" stroke-width="1.3"/>
+      <path d="M48,48 C62,48 76,40 82,30 C70,28 56,36 48,48 Z" fill="url(#grad-leaf)" stroke="#48774C" stroke-width="1.3"/>
+      <path d="M34,68 C18,64 10,52 12,40 C24,44 32,54 34,68 Z" fill="url(#grad-leaf)" stroke="#48774C" stroke-width="1.3"/>
+      <path d="M32,72 C46,74 60,68 68,58 C56,54 42,60 32,72 Z" fill="url(#grad-leaf)" stroke="#48774C" stroke-width="1.3"/>
+    </symbol>
+  </svg>
+
+  <!-- Fixed Full-Viewport Canvases: Ambient Falling Flowers & High-Z Celebration FX -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Click-to-Bloom Stamp Container -->
+  <div id="bloom-layer" class="bloom-layer" aria-hidden="true"></div>
+
+  <!-- Act 1: Cute Animal Wax-Sealed Envelope Intro Overlay -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+    <!-- Corner cute swaying animals with 1 tiny blossom accent each -->
+    <div class="overlay-corner overlay-corner--tl" aria-hidden="true">
+      <svg class="corner-svg" viewBox="0 0 180 180">
+        <use href="#animal-cat" x="20" y="20" width="128" height="128"/>
+        <use href="#flower-sakura" x="116" y="18" width="38" height="38"/>
+      </svg>
+    </div>
+    <div class="overlay-corner overlay-corner--tr" aria-hidden="true">
+      <svg class="corner-svg" viewBox="0 0 180 180">
+        <use href="#animal-shiba" x="32" y="18" width="128" height="128"/>
+        <use href="#flower-daisy" x="20" y="18" width="36" height="36"/>
+      </svg>
+    </div>
+    <div class="overlay-corner overlay-corner--bl" aria-hidden="true">
+      <svg class="corner-svg" viewBox="0 0 180 180">
+        <use href="#animal-capybara" x="18" y="34" width="130" height="130"/>
+        <use href="#flower-forget" x="116" y="120" width="34" height="34"/>
+      </svg>
+    </div>
+    <div class="overlay-corner overlay-corner--br" aria-hidden="true">
+      <svg class="corner-svg" viewBox="0 0 180 180">
+        <use href="#animal-panda" x="34" y="32" width="128" height="128"/>
+        <use href="#flower-sakura" x="22" y="122" width="34" height="34"/>
+      </svg>
+    </div>
+
+    <div class="envelope-stage">
+      <span class="envelope-sparkle envelope-sparkle--1" aria-hidden="true">✦</span>
+      <span class="envelope-sparkle envelope-sparkle--2" aria-hidden="true">✧</span>
+      <span class="envelope-sparkle envelope-sparkle--3" aria-hidden="true">✦</span>
+      <span class="envelope-sparkle envelope-sparkle--4" aria-hidden="true">✧</span>
+      <p id="envelope-title" class="envelope-eyebrow">Hội thú bông có món quà nhỏ gửi cậu nè</p>
+      <p class="envelope-to">Dành riêng cho <span id="envelope-recipient">Tường Minh</span></p>
+
+      <button type="button" id="open-envelope-btn" class="envelope-btn" aria-label="Mở thiệp chúc mừng sinh nhật">
+        <span class="envelope-shadow" aria-hidden="true"></span>
+        <span class="envelope-body" aria-hidden="true">
+          <span class="envelope-letter-peek">
+            <span class="peek-line peek-line--short"></span>
+            <span class="peek-line"></span>
+            <svg class="peek-flower" viewBox="0 0 100 100"><use href="#animal-bunny"/></svg>
+          </span>
+          <span class="envelope-fold envelope-fold--left"></span>
+          <span class="envelope-fold envelope-fold--right"></span>
+          <span class="envelope-fold envelope-fold--bottom"></span>
+          <span class="envelope-flap"></span>
+          <svg class="envelope-sprig envelope-sprig--left" viewBox="0 0 100 100"><use href="#flower-daisy"/></svg>
+          <svg class="envelope-sprig envelope-sprig--right" viewBox="0 0 100 100"><use href="#flower-sakura"/></svg>
+          <span class="wax-seal">
+            <svg class="wax-heart" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 27s-9.5-5.6-12-11.2C2 11.2 4.5 6.5 9.2 6.5c2.7 0 4.8 1.5 6.8 3.8 2-2.3 4.1-3.8 6.8-3.8 4.7 0 7.2 4.7 5.2 9.3C25.5 21.4 16 27 16 27z" fill="#FFF7F9"/>
+            </svg>
+            <span class="wax-text">Mở thiệp</span>
+          </span>
+        </span>
+      </button>
+
+      <p class="envelope-hint">Chạm vào phong thư để mở quà sinh nhật</p>
+    </div>
+  </div>
+
+  <!-- Main Birthday Page -->
+  <main id="main-content" class="page-main">
+    <!-- Act 2: Hero Floral Arch -->
+    <section id="hero-section" class="hero-section" aria-labelledby="main-heading">
+      <div class="hero-card">
+        <!-- Floating animated butterflies near hero corners -->
+        <div class="hero-butterflies" aria-hidden="true">
+          <svg class="hero-butterfly hero-butterfly--1" viewBox="0 0 36 28">
+            <g class="butterfly-wings">
+              <path d="M18,14 C11,2 2,4 4,14 C5,20 13,18 18,14 Z" fill="#F9A8D4" stroke="#DB2777" stroke-width="1"/>
+              <path d="M18,14 C25,2 34,4 32,14 C31,20 23,18 18,14 Z" fill="#F9A8D4" stroke="#DB2777" stroke-width="1"/>
+              <path d="M18,14 C13,16 10,23 14,24 C17,24 18,19 18,14 Z" fill="#FDE68A" stroke="#D97706" stroke-width="0.9"/>
+              <path d="M18,14 C23,16 26,23 22,24 C19,24 18,19 18,14 Z" fill="#FDE68A" stroke="#D97706" stroke-width="0.9"/>
+            </g>
+          </svg>
+          <svg class="hero-butterfly hero-butterfly--2" viewBox="0 0 36 28">
+            <g class="butterfly-wings">
+              <path d="M18,14 C11,2 2,4 4,14 C5,20 13,18 18,14 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="1"/>
+              <path d="M18,14 C25,2 34,4 32,14 C31,20 23,18 18,14 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="1"/>
+              <path d="M18,14 C13,16 10,23 14,24 C17,24 18,19 18,14 Z" fill="#DDD6FE" stroke="#7C3AED" stroke-width="0.9"/>
+              <path d="M18,14 C23,16 26,23 22,24 C19,24 18,19 18,14 Z" fill="#DDD6FE" stroke="#7C3AED" stroke-width="0.9"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Decorative Pastel Scalloped Party Bunting Banner flanked by waving Cat & Shiba -->
+        <div class="floral-arch hero-reveal" aria-hidden="true">
+          <div class="bunting-wrap">
+            <svg class="floral-arch-svg" viewBox="0 0 640 120" preserveAspectRatio="xMidYMin meet">
+              <!-- Garland string -->
+              <path d="M16,22 Q165,78 320,44 Q475,78 624,22" fill="none" stroke="#D9A8B8" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Scalloped pastel party flags -->
+              <g class="sway-slow">
+                <path d="M62,36 L112,50 Q94,86 78,86 Q68,86 62,36 Z" fill="url(#grad-bunting-pink)" stroke="#E38DA9" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M126,53 L178,61 Q164,97 148,97 Q136,97 126,53 Z" fill="url(#grad-bunting-butter)" stroke="#E4B23C" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M192,62 L244,58 Q236,94 218,96 Q204,96 192,62 Z" fill="url(#grad-bunting-sky)" stroke="#5DA3EC" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+              <g class="sway-mid">
+                <path d="M258,56 L308,46 Q304,84 286,87 Q272,88 258,56 Z" fill="url(#grad-bunting-mint)" stroke="#62B376" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M332,46 L382,56 Q368,88 354,87 Q336,84 332,46 Z" fill="url(#grad-bunting-pink)" stroke="#E38DA9" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+              <g class="sway-slow-alt">
+                <path d="M396,58 L448,62 Q436,96 422,96 Q404,94 396,58 Z" fill="url(#grad-bunting-butter)" stroke="#E4B23C" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M462,61 L514,53 Q504,97 492,97 Q476,97 462,61 Z" fill="url(#grad-bunting-sky)" stroke="#5DA3EC" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M528,50 L578,36 Q572,86 562,86 Q546,86 528,50 Z" fill="url(#grad-bunting-mint)" stroke="#62B376" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+              <!-- Tiny playful dots/hearts on flags -->
+              <circle cx="84" cy="64" r="4" fill="#FFFFFF" opacity="0.85"/>
+              <circle cx="151" cy="75" r="4" fill="#FFFFFF" opacity="0.85"/>
+              <circle cx="218" cy="76" r="4" fill="#FFFFFF" opacity="0.85"/>
+              <circle cx="284" cy="66" r="4" fill="#FFFFFF" opacity="0.85"/>
+              <circle cx="356" cy="66" r="4" fill="#FFFFFF" opacity="0.85"/>
+              <circle cx="422" cy="76" r="4" fill="#FFFFFF" opacity="0.85"/>
+              <circle cx="489" cy="75" r="4" fill="#FFFFFF" opacity="0.85"/>
+              <circle cx="556" cy="64" r="4" fill="#FFFFFF" opacity="0.85"/>
+              <!-- Just 2 tiny corner blossoms -->
+              <use href="#flower-sakura" x="6" y="4" width="38" height="38"/>
+              <use href="#flower-daisy" x="596" y="4" width="38" height="38"/>
+            </svg>
+            <svg class="bunting-buddy bunting-buddy--left" viewBox="0 0 100 100"><use href="#animal-cat"/></svg>
+            <svg class="bunting-buddy bunting-buddy--right" viewBox="0 0 100 100"><use href="#animal-shiba"/></svg>
+          </div>
+        </div>
+
+        <div class="hero-badges hero-reveal">
+          <span class="ribbon-badge">Chúc mừng sinh nhật</span>
+          <span id="hero-age-pill" class="age-pill" hidden></span>
+        </div>
+
+        <h1 id="main-heading" class="hero-title hero-reveal" tabindex="-1">
+          Happy Birthday,<br>
+          <span id="hero-recipient-name" class="hero-name">Tường Minh</span>!
+        </h1>
+
+        <p class="hero-subtitle hero-reveal">
+          Cả hội thú bông đã tụ họp đông đủ rồi đây! Chúc tuổi mới của cậu luôn rạng rỡ, vui vẻ hết nấc và ngày nào cũng ngập tràn tiếng cười cute.
+        </p>
+
+        <!-- Custom Kawaii Bunny-in-Basket Illustration flanked by Duck & Bear buddies -->
+        <div class="hero-illustration hero-reveal">
+          <span class="bunny-float bunny-float--heart-l" aria-hidden="true">♥</span>
+          <span class="bunny-float bunny-float--heart-r" aria-hidden="true">♥</span>
+          <span class="bunny-float bunny-float--sparkle-l" aria-hidden="true">✦</span>
+          <span class="bunny-float bunny-float--sparkle-r" aria-hidden="true">✧</span>
+          <svg class="hero-buddy hero-buddy--duck" viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-duck"/></svg>
+          <button type="button" id="bunny-pet-btn" class="bunny-pet-btn" aria-label="Cưng nựng bé thỏ nhận thêm bất ngờ cute">
+          <svg class="bunny-basket-svg" viewBox="0 0 280 230" aria-hidden="true">
+            <!-- Soft ground halo -->
+            <ellipse cx="140" cy="204" rx="92" ry="18" fill="#FBE3EA"/>
+            <!-- Bunny Ears -->
+            <g class="bunny-ears">
+              <ellipse cx="116" cy="54" rx="17" ry="40" transform="rotate(-16 116 54)" fill="#FFFFFF" stroke="#E5C8CF" stroke-width="2.6"/>
+              <ellipse cx="117" cy="56" rx="9" ry="27" transform="rotate(-16 117 56)" fill="#FFD5E3"/>
+              <ellipse cx="164" cy="52" rx="17" ry="40" transform="rotate(15 164 52)" fill="#FFFFFF" stroke="#E5C8CF" stroke-width="2.6"/>
+              <ellipse cx="163" cy="54" rx="9" ry="27" transform="rotate(15 163 54)" fill="#FFD5E3"/>
+            </g>
+            <!-- Bunny Head & Shoulders -->
+            <ellipse cx="140" cy="112" rx="48" ry="40" fill="#FFFFFF" stroke="#E5C8CF" stroke-width="2.6"/>
+            <ellipse cx="140" cy="148" rx="44" ry="28" fill="#FFFFFF" stroke="#E5C8CF" stroke-width="2.6"/>
+            <!-- Eyes, cheeks, nose, smile -->
+            <circle cx="122" cy="109" r="4.6" fill="#4A3338"/>
+            <circle cx="120.5" cy="107.2" r="1.5" fill="#FFFFFF"/>
+            <circle cx="158" cy="109" r="4.6" fill="#4A3338"/>
+            <circle cx="156.5" cy="107.2" r="1.5" fill="#FFFFFF"/>
+            <ellipse cx="110" cy="118" rx="8.5" ry="5" fill="#FFB8CE" opacity="0.78"/>
+            <ellipse cx="170" cy="118" rx="8.5" ry="5" fill="#FFB8CE" opacity="0.78"/>
+            <path d="M136,116 Q140,113 144,116 Q140,120 136,116 Z" fill="#E87A9E"/>
+            <path d="M133,121 Q136.5,126 140,121 Q143.5,126 147,121" fill="none" stroke="#4A3338" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Only 2 tiny daisies tucked nicely on basket rim -->
+            <use href="#flower-daisy" x="72" y="122" width="32" height="32"/>
+            <use href="#flower-daisy" x="176" y="122" width="32" height="32"/>
+            <!-- Wicker Basket -->
+            <path d="M62,146 L218,146 L202,196 Q198,206 186,206 L94,206 Q82,206 78,196 Z" fill="#EFCDA4" stroke="#B98D5F" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Basket weave lines -->
+            <g stroke="#CFA375" stroke-width="2" opacity="0.8">
+              <line x1="68" y1="162" x2="212" y2="162"/>
+              <line x1="73" y1="178" x2="207" y2="178"/>
+              <line x1="79" y1="194" x2="201" y2="194"/>
+              <line x1="94" y1="146" x2="100" y2="206"/>
+              <line x1="120" y1="146" x2="122" y2="206"/>
+              <line x1="140" y1="146" x2="140" y2="206"/>
+              <line x1="160" y1="146" x2="158" y2="206"/>
+              <line x1="186" y1="146" x2="180" y2="206"/>
+            </g>
+            <!-- Basket Rim -->
+            <rect x="55" y="140" width="170" height="14" rx="7" fill="#F5DAB9" stroke="#B98D5F" stroke-width="2.4"/>
+            <!-- Bunny little paws resting adorably on top of the basket rim -->
+            <g>
+              <ellipse cx="110" cy="144" rx="11.5" ry="8.5" fill="#FFFFFF" stroke="#E5C8CF" stroke-width="2.2"/>
+              <line x1="106" y1="141" x2="106" y2="146" stroke="#E5C8CF" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="114" y1="141" x2="114" y2="146" stroke="#E5C8CF" stroke-width="1.3" stroke-linecap="round"/>
+              <ellipse cx="170" cy="144" rx="11.5" ry="8.5" fill="#FFFFFF" stroke="#E5C8CF" stroke-width="2.2"/>
+              <line x1="166" y1="141" x2="166" y2="146" stroke="#E5C8CF" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="174" y1="141" x2="174" y2="146" stroke="#E5C8CF" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+            <!-- Cute Pink Ribbon Bow on Basket -->
+            <g transform="translate(140,152)">
+              <path d="M0,0 C-18,-14 -32,-4 -26,8 C-20,16 -8,10 0,3 Z" fill="#F48FB1" stroke="#C94A76" stroke-width="1.8"/>
+              <path d="M0,0 C18,-14 32,-4 26,8 C20,16 8,10 0,3 Z" fill="#F48FB1" stroke="#C94A76" stroke-width="1.8"/>
+              <path d="M-4,4 L-14,24 L-4,20 L0,27 L4,12 Z" fill="#EE7CA3" stroke="#C94A76" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M4,4 L14,24 L4,20 L0,27 L-4,12 Z" fill="#EE7CA3" stroke="#C94A76" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle r="7" fill="#FFD1E0" stroke="#C94A76" stroke-width="1.8"/>
+            </g>
+          </svg>
+          </button>
+          <svg class="hero-buddy hero-buddy--bear" viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-bear"/></svg>
+        </div>
+
+        <div class="hero-actions hero-reveal">
+          <button type="button" id="scroll-cake-btn" class="btn btn-primary">Thổi nến ước nguyện</button>
+          <button type="button" id="shower-petals-btn" class="btn btn-secondary">Tung pháo hoa</button>
+        </div>
+
+        <p class="hero-tip hero-reveal">Mẹo nhỏ: bấm vào bé thỏ hoặc chỗ trống bất kỳ để gọi thêm thú bông cute nhé!</p>
+
+        <!-- Bottom corner peeking cute animals on hero card -->
+        <svg class="hero-corner hero-corner--bl" viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-penguin"/></svg>
+        <svg class="hero-corner hero-corner--br" viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-capybara"/></svg>
+      </div>
+    </section>
+
+    <!-- Act 3: Interactive Birthday Cake flanked by cheering Bear & Cat -->
+    <section id="cake-section" class="section-block section-blush" aria-labelledby="cake-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Góc ước nguyện</p>
+          <h2 id="cake-heading" class="section-title">Thổi Nến Sinh Nhật Nào!</h2>
+          <p class="section-desc">Nhắm mắt ước một điều thật xinh rồi chạm từng cây nến hoặc bấm nút thổi hết một lượt nha.</p>
+        </div>
+
+        <div id="cake-stage" class="cake-stage reveal-on-scroll">
+          <div class="cake-row">
+            <svg class="cake-cheer-animal cake-cheer-animal--left" viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-bear"/></svg>
+
+            <div class="cake-visual">
+              <!-- 5 Candles in a clean flex row seated directly onto the top rim of the SVG cake -->
+              <div class="candles-row" role="group" aria-label="5 cây nến sinh nhật">
+                <button type="button" class="candle-btn" data-candle="0" aria-label="Thổi nến số 1" aria-pressed="false">
+                  <span class="flame" aria-hidden="true"></span>
+                  <span class="smoke" aria-hidden="true"></span>
+                  <span class="wick" aria-hidden="true"></span>
+                  <span class="candle-stick candle-stick--rose" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="candle-btn" data-candle="1" aria-label="Thổi nến số 2" aria-pressed="false">
+                  <span class="flame" aria-hidden="true"></span>
+                  <span class="smoke" aria-hidden="true"></span>
+                  <span class="wick" aria-hidden="true"></span>
+                  <span class="candle-stick candle-stick--gold" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="candle-btn" data-candle="2" aria-label="Thổi nến số 3" aria-pressed="false">
+                  <span class="flame" aria-hidden="true"></span>
+                  <span class="smoke" aria-hidden="true"></span>
+                  <span class="wick" aria-hidden="true"></span>
+                  <span class="candle-stick candle-stick--sky" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="candle-btn" data-candle="3" aria-label="Thổi nến số 4" aria-pressed="false">
+                  <span class="flame" aria-hidden="true"></span>
+                  <span class="smoke" aria-hidden="true"></span>
+                  <span class="wick" aria-hidden="true"></span>
+                  <span class="candle-stick candle-stick--mint" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="candle-btn" data-candle="4" aria-label="Thổi nến số 5" aria-pressed="false">
+                  <span class="flame" aria-hidden="true"></span>
+                  <span class="smoke" aria-hidden="true"></span>
+                  <span class="wick" aria-hidden="true"></span>
+                  <span class="candle-stick candle-stick--peach" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <!-- 2-Tier Strawberry-Cream Cute Heart & Sprinkle Cake SVG (only 2 tiny daisies) -->
+              <svg class="cake-svg" viewBox="0 0 360 225" role="img" aria-label="Bánh kem dâu tây hai tầng trang trí tim, kẹo cốm và hoa cúc nhỏ">
+                <!-- Cake Plate -->
+                <ellipse cx="180" cy="202" rx="158" ry="18" fill="#F2DCE4"/>
+                <ellipse cx="180" cy="196" rx="150" ry="16" fill="#FFFFFF" stroke="#EBC8D4" stroke-width="2"/>
+
+                <!-- Bottom Tier -->
+                <rect x="64" y="106" width="232" height="84" rx="16" fill="url(#grad-cake-pink)" stroke="#E38DA9" stroke-width="2"/>
+                <path d="M64,124 Q82,146 102,126 Q122,150 144,126 Q164,148 184,125 Q204,149 224,126 Q244,150 264,126 Q280,144 296,124 L296,112 Q296,104 286,104 L74,104 Q64,104 64,112 Z" fill="url(#grad-icing)" stroke="#F2CCD8" stroke-width="1.5"/>
+                <!-- Bottom Tier piped cream dots -->
+                <g fill="#FFFDFB" stroke="#E8A6BD" stroke-width="1.2">
+                  <circle cx="80" cy="184" r="9"/>
+                  <circle cx="100" cy="186" r="9"/>
+                  <circle cx="120" cy="187" r="9"/>
+                  <circle cx="140" cy="188" r="9"/>
+                  <circle cx="160" cy="188" r="9"/>
+                  <circle cx="180" cy="188" r="9"/>
+                  <circle cx="200" cy="188" r="9"/>
+                  <circle cx="220" cy="188" r="9"/>
+                  <circle cx="240" cy="187" r="9"/>
+                  <circle cx="260" cy="186" r="9"/>
+                  <circle cx="280" cy="184" r="9"/>
+                </g>
+                <!-- Cute pastel hearts & sprinkles on bottom tier -->
+                <path d="M98,167 C91,161 88,155 92,151 C94.5,149 97,150.5 98,153 C99,150.5 101.5,149 104,151 C108,155 105,161 98,167 Z" fill="#FFFFFF" stroke="#E36E95" stroke-width="1.4"/>
+                <path d="M180,169 C172,162 169,155 173,151 C176,148.5 178.8,150.5 180,153 C181.2,150.5 184,148.5 187,151 C191,155 188,162 180,169 Z" fill="#FFE082" stroke="#E4A82B" stroke-width="1.4"/>
+                <path d="M262,167 C255,161 252,155 256,151 C258.5,149 261,150.5 262,153 C263,150.5 265.5,149 268,151 C272,155 269,161 262,167 Z" fill="#FFFFFF" stroke="#E36E95" stroke-width="1.4"/>
+                <g stroke-width="3.6" stroke-linecap="round">
+                  <line x1="126" y1="156" x2="134" y2="162" stroke="#90CAF9"/>
+                  <line x1="146" y1="164" x2="152" y2="156" stroke="#FFD54F"/>
+                  <line x1="210" y1="158" x2="218" y2="164" stroke="#A5D6A7"/>
+                  <line x1="230" y1="164" x2="236" y2="156" stroke="#F48FB1"/>
+                  <line x1="80" y1="148" x2="84" y2="154" stroke="#FFD54F"/>
+                  <line x1="278" y1="150" x2="282" y2="156" stroke="#90CAF9"/>
+                </g>
+
+                <!-- Top Tier -->
+                <rect x="98" y="28" width="164" height="78" rx="14" fill="url(#grad-cake-cream)" stroke="#EBC4D2" stroke-width="2"/>
+                <!-- Strawberry filling stripe -->
+                <rect x="100" y="68" width="160" height="8" fill="#F8A8C2" opacity="0.7"/>
+                <!-- Top Icing Drip -->
+                <path d="M98,42 Q112,62 128,44 Q142,68 160,44 Q176,66 196,44 Q214,68 232,44 Q248,60 262,42 L262,32 Q262,24 252,24 L108,24 Q98,24 98,32 Z" fill="#FFD6E4" stroke="#EFA6BE" stroke-width="1.5"/>
+                <!-- Top rim highlight -->
+                <ellipse cx="180" cy="24" rx="80" ry="12" fill="#FFE6EE" stroke="#EFA6BE" stroke-width="1.5"/>
+                <!-- Mini Strawberries along the top rim -->
+                <g>
+                  <path d="M108,28 C102,20 110,12 114,16 C118,12 126,20 120,28 C117,32 111,32 108,28 Z" fill="#EC5B7E" stroke="#C93F63" stroke-width="1.2"/>
+                  <path d="M110,15 Q114,10 118,15" fill="#6D9F71" stroke="#4A7A4E" stroke-width="1"/>
+                  <path d="M240,28 C234,20 242,12 246,16 C250,12 258,20 252,28 C249,32 243,32 240,28 Z" fill="#EC5B7E" stroke="#C93F63" stroke-width="1.2"/>
+                  <path d="M242,15 Q246,10 250,15" fill="#6D9F71" stroke="#4A7A4E" stroke-width="1"/>
+                </g>
+                <!-- Just 2 tiny daisies + cute pastel heart center on top tier -->
+                <use href="#flower-daisy" x="114" y="72" width="24" height="24"/>
+                <path d="M180,90 C172,83 169,76 173,72 C176,69.5 178.8,71.5 180,74 C181.2,71.5 184,69.5 187,72 C191,76 188,83 180,90 Z" fill="#F48FB1" stroke="#C63866" stroke-width="1.4"/>
+                <use href="#flower-daisy" x="222" y="72" width="24" height="24"/>
+              </svg>
+            </div>
+
+            <svg class="cake-cheer-animal cake-cheer-animal--right" viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-cat"/></svg>
+          </div>
+
+          <div class="cake-controls">
+            <button type="button" id="blow-all-btn" class="btn btn-primary">Thổi tất cả nến</button>
+            <button type="button" id="relight-btn" class="btn btn-secondary" hidden>Thắp lại nến</button>
+          </div>
+
+          <div id="cake-status" class="cake-status" role="status" aria-live="polite">
+            Còn 5 cây nến đang cháy — chạm vào từng nến để thổi nhé!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 4: Handwritten Cute Birthday Letter -->
+    <section id="letter-section" class="section-block" aria-labelledby="letter-heading">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <p class="section-kicker">Tâm thư bé xíu</p>
+          <h2 id="letter-heading" class="section-title">Lời Chúc Gửi Cậu</h2>
+        </div>
+
+        <article class="letter-card reveal-on-scroll">
+          <span class="washi-tape washi-tape--left" aria-hidden="true"></span>
+          <span class="washi-tape washi-tape--right" aria-hidden="true"></span>
+          <span class="letter-sparkle letter-sparkle--tl" aria-hidden="true">✦</span>
+          <span class="letter-sparkle letter-sparkle--tr" aria-hidden="true">✧</span>
+
+          <svg class="letter-flower letter-flower--tl" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower-sakura"/></svg>
+          <svg class="letter-animal letter-animal--tr" viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-capybara"/></svg>
+          <svg class="letter-animal letter-animal--br" viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-panda"/></svg>
+
+          <p id="letter-greeting" class="letter-greeting">Gửi Tường Minh,</p>
+          <div id="letter-body" class="letter-body"></div>
+          <p id="letter-signature" class="letter-signature">Trân trọng, Bạn của mày</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Act 5: Animal Friends Wish Party (6 Cute Animals) -->
+    <section id="wish-garden-section" class="section-block section-blush" aria-labelledby="garden-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Chạm để gặp gỡ</p>
+          <h2 id="garden-heading" class="section-title">Hội Thú Cưng Chúc Sinh Nhật</h2>
+          <p class="section-desc">Mỗi bé thú bông đều cất giữ một lời chúc ấm áp dành riêng cho Tường Minh. Chạm vào từng bé nhé!</p>
+          <p id="wish-progress" class="progress-pill" role="status" aria-live="polite">Đã gặp: 0 / 6 bé thú cưng</p>
+        </div>
+
+        <div id="wish-grid" class="wish-grid">
+          <article class="wish-flower-card reveal-on-scroll" data-wish-id="0" data-wish-animal="bunny">
+            <span class="wish-flower-visual" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><use href="#animal-bunny"/></svg>
+            </span>
+            <h3 class="wish-flower-name">
+              <button type="button" class="wish-card-trigger" aria-expanded="false" aria-controls="wish-msg-0">Bé Thỏ Bông</button>
+            </h3>
+            <span class="wish-flower-hint" aria-hidden="true">Chạm để nghe lời chúc</span>
+            <p id="wish-msg-0" class="wish-flower-message" hidden>Bé Thỏ gửi Tường Minh cái ôm mềm xỉu! Chúc cậu luôn dịu dàng với bản thân và gặp thật nhiều chuyện đáng yêu mỗi ngày.</p>
+          </article>
+
+          <article class="wish-flower-card reveal-on-scroll" data-wish-id="1" data-wish-animal="cat">
+            <span class="wish-flower-visual" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><use href="#animal-cat"/></svg>
+            </span>
+            <h3 class="wish-flower-name">
+              <button type="button" class="wish-card-trigger" aria-expanded="false" aria-controls="wish-msg-1">Bé Mèo Mũm Mĩm</button>
+            </h3>
+            <span class="wish-flower-hint" aria-hidden="true">Chạm để nghe lời chúc</span>
+            <p id="wish-msg-1" class="wish-flower-message" hidden>Meo meo! Chúc Tường Minh lúc nào cũng ngủ ngon ấm áp, ăn gì cũng thấy ngon và tâm hồn luôn êm ái như tiếng mèo gừ gừ.</p>
+          </article>
+
+          <article class="wish-flower-card reveal-on-scroll" data-wish-id="2" data-wish-animal="shiba">
+            <span class="wish-flower-visual" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><use href="#animal-shiba"/></svg>
+            </span>
+            <h3 class="wish-flower-name">
+              <button type="button" class="wish-card-trigger" aria-expanded="false" aria-controls="wish-msg-2">Bé Cún Shiba</button>
+            </h3>
+            <span class="wish-flower-hint" aria-hidden="true">Chạm để nghe lời chúc</span>
+            <p id="wish-msg-2" class="wish-flower-message" hidden>Gâu gâu vui vẻ! Chúc Tường Minh lúc nào cũng rạng rỡ, tràn đầy năng lượng và đón thật nhiều tin vui bất ngờ trong tuổi mới.</p>
+          </article>
+
+          <article class="wish-flower-card reveal-on-scroll" data-wish-id="3" data-wish-animal="capybara">
+            <span class="wish-flower-visual" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><use href="#animal-capybara"/></svg>
+            </span>
+            <h3 class="wish-flower-name">
+              <button type="button" class="wish-card-trigger" aria-expanded="false" aria-controls="wish-msg-3">Bé Capybara</button>
+            </h3>
+            <span class="wish-flower-hint" aria-hidden="true">Chạm để nghe lời chúc</span>
+            <p id="wish-msg-3" class="wish-flower-message" hidden>Chill thôi nào! Chúc Tường Minh tuổi mới ít deadline, ít âu lo, lúc nào cũng thong dong bình yên như bé Capy đội quýt.</p>
+          </article>
+
+          <article class="wish-flower-card reveal-on-scroll" data-wish-id="4" data-wish-animal="panda">
+            <span class="wish-flower-visual" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><use href="#animal-panda"/></svg>
+            </span>
+            <h3 class="wish-flower-name">
+              <button type="button" class="wish-card-trigger" aria-expanded="false" aria-controls="wish-msg-4">Bé Gấu Trúc</button>
+            </h3>
+            <span class="wish-flower-hint" aria-hidden="true">Chạm để nghe lời chúc</span>
+            <p id="wish-msg-4" class="wish-flower-message" hidden>Chúc Tường Minh giữ mãi ngôi sao may mắn bên mình, học tập hay công việc đều suôn sẻ hết nấc và luôn được yêu thương thật nhiều.</p>
+          </article>
+
+          <article class="wish-flower-card reveal-on-scroll" data-wish-id="5" data-wish-animal="duck">
+            <span class="wish-flower-visual" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><use href="#animal-duck"/></svg>
+            </span>
+            <h3 class="wish-flower-name">
+              <button type="button" class="wish-card-trigger" aria-expanded="false" aria-controls="wish-msg-5">Bé Vịt Vàng</button>
+            </h3>
+            <span class="wish-flower-hint" aria-hidden="true">Chạm để nghe lời chúc</span>
+            <p id="wish-msg-5" class="wish-flower-message" hidden>Quạc quạc chúc mừng sinh nhật! Chúc Tường Minh tiền đầy túi, tim đầy niềm vui, đi chơi thả ga và cười tít mắt suốt cả năm!</p>
+          </article>
+        </div>
+
+        <div id="wish-complete-banner" class="wish-complete-banner" role="status" aria-live="polite">
+          <p class="complete-title">Cả hội thú cưng đã chúc mừng xong rồi!</p>
+          <p class="complete-text">Chúc mừng sinh nhật thật thật vui nhé — mọi điều dễ thương nhất đều dành cho Tường Minh!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 6: Interactive Cute Wicker Gift Basket Builder -->
+    <section id="bouquet-section" class="section-block" aria-labelledby="bouquet-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Quà tặng thủ công</p>
+          <h2 id="bouquet-heading" class="section-title">Tự Xếp Giỏ Quà Thú Bông</h2>
+          <p class="section-desc">Chọn các bé thú bông đáng yêu để xếp vào giỏ mây xinh xắn nhé (tối đa 12 món siêu đầy đặn).</p>
+        </div>
+
+        <div class="bouquet-layout">
+          <div class="bouquet-preview reveal-on-scroll">
+            <svg class="bouquet-corner bouquet-corner--tl" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower-sakura"/></svg>
+            <svg class="bouquet-corner bouquet-corner--br" viewBox="0 0 100 100" aria-hidden="true"><use href="#flower-daisy"/></svg>
+            <svg id="bouquet-svg" class="bouquet-svg" viewBox="0 0 360 380" role="img" aria-label="Giỏ quà mây đựng thú bông sinh nhật đáng yêu">
+              <!-- Soft aura behind gift basket -->
+              <circle cx="180" cy="186" r="138" fill="#FFF0F4"/>
+
+              <!-- Layer 1: Back Wicker Handle, Inner Basket & Pastel Tissue Paper -->
+              <g id="bouquet-back-layer">
+                <!-- Woven arched handle -->
+                <path d="M84,218 C72,72 288,72 276,218" fill="none" stroke="#C69562" stroke-width="14" stroke-linecap="round"/>
+                <path d="M84,218 C72,72 288,72 276,218" fill="none" stroke="#F0CAA0" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 10"/>
+                <!-- Inner dark wicker hollow -->
+                <ellipse cx="180" cy="216" rx="124" ry="26" fill="url(#grad-wicker-back)" stroke="#B88652" stroke-width="2.5"/>
+                <!-- Fluffy pastel tissue paper scallops peeking out -->
+                <path d="M68,214 L52,148 Q78,136 96,154 Q112,124 140,140 Q180,108 220,140 Q248,124 264,154 Q282,136 308,148 L292,214 Z" fill="#FFE6EE" stroke="#F3B8CC" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M86,216 L78,166 Q108,154 134,168 Q180,136 226,168 Q252,154 282,166 L274,216 Z" fill="#FFFDF8" stroke="#EED8DF" stroke-width="1.6" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Layer 2: Dynamic Plushies & Light Flower Layer (populated by script) -->
+              <g id="bouquet-flowers-layer"></g>
+
+              <!-- Layer 3: Front Woven Wicker Basket & Pink Satin Bow -->
+              <g id="bouquet-front-layer">
+                <!-- Basket front body -->
+                <path d="M56,218 L304,218 L276,338 Q270,356 248,356 L112,356 Q90,356 84,338 Z" fill="url(#grad-wicker-front)" stroke="#B88652" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Crisp horizontal weave lines -->
+                <g stroke="#CA9A66" stroke-width="2.4" opacity="0.72">
+                  <line x1="63" y1="246" x2="297" y2="246"/>
+                  <line x1="69" y1="274" x2="291" y2="274"/>
+                  <line x1="76" y1="302" x2="284" y2="302"/>
+                  <line x1="82" y1="330" x2="278" y2="330"/>
+                </g>
+                <!-- Vertical wicker ribs -->
+                <g stroke="#CA9A66" stroke-width="2.4" opacity="0.68">
+                  <line x1="94" y1="218" x2="108" y2="354"/>
+                  <line x1="136" y1="218" x2="144" y2="356"/>
+                  <line x1="180" y1="218" x2="180" y2="356"/>
+                  <line x1="224" y1="218" x2="216" y2="356"/>
+                  <line x1="266" y1="218" x2="252" y2="354"/>
+                </g>
+                <!-- Chunky braided rim -->
+                <rect x="46" y="206" width="268" height="24" rx="12" fill="#F9E5C9" stroke="#B88652" stroke-width="3"/>
+                <g stroke="#D9A874" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="72" y1="208" x2="64" y2="228"/>
+                  <line x1="98" y1="208" x2="90" y2="228"/>
+                  <line x1="124" y1="208" x2="116" y2="228"/>
+                  <line x1="150" y1="208" x2="142" y2="228"/>
+                  <line x1="176" y1="208" x2="168" y2="228"/>
+                  <line x1="202" y1="208" x2="194" y2="228"/>
+                  <line x1="228" y1="208" x2="220" y2="228"/>
+                  <line x1="254" y1="208" x2="246" y2="228"/>
+                  <line x1="280" y1="208" x2="272" y2="228"/>
+                </g>
+                <!-- Cute Pink Satin Bow -->
+                <g transform="translate(180,234)">
+                  <path d="M0,0 C-26,-18 -52,-5 -42,15 C-32,27 -12,17 0,5 Z" fill="#F48FB1" stroke="#C44571" stroke-width="2.2"/>
+                  <path d="M0,0 C26,-18 52,-5 42,15 C32,27 12,17 0,5 Z" fill="#F48FB1" stroke="#C44571" stroke-width="2.2"/>
+                  <path d="M-7,7 L-26,50 L-8,42 L0,54 L7,19 Z" fill="#EE7AA2" stroke="#C44571" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M7,7 L26,50 L8,42 L0,54 L-7,19 Z" fill="#EE7AA2" stroke="#C44571" stroke-width="2" stroke-linejoin="round"/>
+                  <circle r="11" fill="#FFD1E0" stroke="#C44571" stroke-width="2.2"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="bouquet-controls-panel reveal-on-scroll">
+            <p id="bouquet-count" class="bouquet-count" role="status" aria-live="polite">Giỏ quà hiện có: 6 / 12 món</p>
+
+            <div class="flower-picker-grid">
+              <button type="button" class="picker-btn" data-gift="bunny">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-bunny"/></svg>
+                <span>+ Thỏ Bông</span>
+              </button>
+              <button type="button" class="picker-btn" data-gift="cat">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-cat"/></svg>
+                <span>+ Mèo Con</span>
+              </button>
+              <button type="button" class="picker-btn" data-gift="shiba">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-shiba"/></svg>
+                <span>+ Cún Shiba</span>
+              </button>
+              <button type="button" class="picker-btn" data-gift="capybara">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-capybara"/></svg>
+                <span>+ Capybara</span>
+              </button>
+              <button type="button" class="picker-btn" data-gift="bear">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#animal-bear"/></svg>
+                <span>+ Gấu Mật</span>
+              </button>
+              <button type="button" class="picker-btn" data-gift="flower">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flower-sakura"/></svg>
+                <span>+ Hoa Nhỏ</span>
+              </button>
+            </div>
+
+            <div class="bouquet-action-row">
+              <button type="button" id="fill-bouquet-btn" class="btn btn-primary">Lấp đầy giỏ quà cute</button>
+              <button type="button" id="remove-one-btn" class="btn btn-secondary">Bớt 1 món</button>
+              <button type="button" id="reset-bouquet-btn" class="btn btn-ghost">Xếp lại</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Act 7: Interactive Animal Picnic Meadow Footer -->
+  <footer class="flower-meadow" aria-label="Bãi cỏ picnic chúc may mắn của hội thú bông">
+    <p class="meadow-caption">Chạm vào từng bé thú bông dưới bãi cỏ picnic để nhận lời chúc sinh nhật nha!</p>
+    <div class="meadow-butterflies" aria-hidden="true">
+      <svg class="meadow-butterfly meadow-butterfly--1" viewBox="0 0 32 24">
+        <path d="M16,12 C10,2 2,4 4,12 C5,17 12,16 16,12 Z" fill="#FFB6CE" stroke="#D96B90" stroke-width="1"/>
+        <path d="M16,12 C22,2 30,4 28,12 C27,17 20,16 16,12 Z" fill="#FFB6CE" stroke="#D96B90" stroke-width="1"/>
+        <path d="M16,12 C12,14 9,20 13,20 C15,20 16,16 16,12 Z" fill="#FFD6E4" stroke="#D96B90" stroke-width="0.9"/>
+        <path d="M16,12 C20,14 23,20 19,20 C17,20 16,16 16,12 Z" fill="#FFD6E4" stroke="#D96B90" stroke-width="0.9"/>
+      </svg>
+      <svg class="meadow-butterfly meadow-butterfly--2" viewBox="0 0 32 24">
+        <path d="M16,12 C10,2 2,4 4,12 C5,17 12,16 16,12 Z" fill="#FFE082" stroke="#D99B1E" stroke-width="1"/>
+        <path d="M16,12 C22,2 30,4 28,12 C27,17 20,16 16,12 Z" fill="#FFE082" stroke="#D99B1E" stroke-width="1"/>
+        <path d="M16,12 C12,14 9,20 13,20 C15,20 16,16 16,12 Z" fill="#FFF3C4" stroke="#D99B1E" stroke-width="0.9"/>
+        <path d="M16,12 C20,14 23,20 19,20 C17,20 16,16 16,12 Z" fill="#FFF3C4" stroke="#D99B1E" stroke-width="0.9"/>
+      </svg>
+    </div>
+    <div id="meadow-strip" class="meadow-strip reveal-on-scroll">
+      <button type="button" class="meadow-flower meadow-flower--animal" data-blessing="Bé Thỏ chúc cậu luôn ngọt ngào!" aria-label="Nhận lời chúc từ bé thỏ bông: luôn ngọt ngào">
+        <svg viewBox="0 0 100 100"><use href="#animal-bunny"/></svg>
+      </button>
+      <button type="button" class="meadow-flower meadow-flower--tiny-flower" data-blessing="Nở rộ thật rực rỡ nhé!" aria-label="Nhận lời chúc từ hoa anh đào nhỏ: nở rộ rực rỡ">
+        <span class="meadow-stem" aria-hidden="true"></span>
+        <svg viewBox="0 0 100 100"><use href="#flower-sakura"/></svg>
+      </button>
+      <button type="button" class="meadow-flower meadow-flower--animal" data-blessing="Bé Mèo chúc ngủ ngon mơ đẹp!" aria-label="Nhận lời chúc từ bé mèo con: ngủ ngon mơ đẹp">
+        <svg viewBox="0 0 100 100"><use href="#animal-cat"/></svg>
+      </button>
+      <button type="button" class="meadow-flower meadow-flower--animal" data-blessing="Bé Shiba chúc may mắn ngập tràn!" aria-label="Nhận lời chúc từ bé cún Shiba: may mắn ngập tràn">
+        <svg viewBox="0 0 100 100"><use href="#animal-shiba"/></svg>
+      </button>
+      <button type="button" class="meadow-flower meadow-flower--tiny-flower" data-blessing="Ngày nào cũng thật dịu êm!" aria-label="Nhận lời chúc từ cúc họa mi nhỏ: ngày nào cũng dịu êm">
+        <span class="meadow-stem" aria-hidden="true"></span>
+        <svg viewBox="0 0 100 100"><use href="#flower-daisy"/></svg>
+      </button>
+      <button type="button" class="meadow-flower meadow-flower--animal" data-blessing="Bé Capybara chúc bình yên chill chill!" aria-label="Nhận lời chúc từ bé Capybara: bình yên chill chill">
+        <svg viewBox="0 0 100 100"><use href="#animal-capybara"/></svg>
+      </button>
+      <button type="button" class="meadow-flower meadow-flower--animal" data-blessing="Bé Gấu Trúc chúc tiền đầy túi!" aria-label="Nhận lời chúc từ bé gấu trúc: tiền đầy túi">
+        <svg viewBox="0 0 100 100"><use href="#animal-panda"/></svg>
+      </button>
+      <button type="button" class="meadow-flower meadow-flower--tiny-flower" data-blessing="Vạn sự như ý nha!" aria-label="Nhận lời chúc từ hoa anh đào nhỏ: vạn sự như ý">
+        <span class="meadow-stem" aria-hidden="true"></span>
+        <svg viewBox="0 0 100 100"><use href="#flower-sakura"/></svg>
+      </button>
+      <button type="button" class="meadow-flower meadow-flower--animal" data-blessing="Bé Cánh Cụt chúc luôn được yêu thương!" aria-label="Nhận lời chúc từ bé chim cánh cụt: luôn được yêu thương">
+        <svg viewBox="0 0 100 100"><use href="#animal-penguin"/></svg>
+      </button>
+    </div>
+    <svg class="meadow-grass-wave" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,32 Q60,8 120,28 T240,24 T360,30 T480,22 T600,30 T720,20 T840,28 T960,22 T1080,30 T1200,24 L1200,54 L0,54 Z" fill="#C9E6C4"/>
+      <path d="M0,40 Q80,20 160,38 T320,34 T480,40 T640,32 T800,39 T960,34 T1120,40 T1200,34 L1200,54 L0,54 Z" fill="#B6DDB0"/>
+    </svg>
+    <p class="meadow-footer-note">Gói ghém bằng cả hội thú bông và yêu thương dành tặng <span id="footer-recipient-name">Tường Minh</span></p>
+  </footer>
+
+  <!-- Floating Mini Toast for Blessings & Copy Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Mini Cute Audio Player Dock -->
+  <aside id="music-dock" class="music-dock" aria-label="Trình phát nhạc nền Me and you" hidden>
+    <audio id="bg-music-audio" preload="metadata" loop src="https://phamducthinhc-spec.github.io/son/YTSave.to_YouTube_Media_09pn6crYHCQ_Me-and-you-Natsam-studio-Lyrics_004_360p.mp4"></audio>
+    <div class="music-dock-header">
+      <div class="music-dock-meta">
+        <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        <div class="music-dock-titles">
+          <span class="music-dock-song">Me and you</span>
+          <span class="music-dock-artist">Natsam studio</span>
+        </div>
+      </div>
+      <button type="button" id="music-dock-toggle" class="music-dock-min" aria-expanded="true" aria-controls="music-player-body" aria-label="Thu gọn trình phát nhạc">−</button>
+    </div>
+    <div id="music-player-body" class="music-player-body">
+      <div class="music-controls-row">
+        <button type="button" id="music-play-btn" class="music-icon-btn music-icon-btn--play" aria-label="Phát nhạc">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+        </button>
+        <div class="music-progress-wrap">
+          <input type="range" id="music-seek" class="music-seek" min="0" max="100" step="0.2" value="0" aria-label="Tua nhạc">
+          <div class="music-time-row">
+            <span id="music-current-time">0:00</span>
+            <span id="music-duration">0:00</span>
+          </div>
+        </div>
+        <button type="button" id="music-mute-btn" class="music-icon-btn" aria-pressed="false" aria-label="Tắt tiếng nhạc">
+          <svg class="icon-vol-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-vol-off" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <p id="music-error-note" class="music-file-note" hidden>Không tải được nhạc — bạn kiểm tra mạng rồi bấm nút phát lại nha.</p>
+    </div>
+  </aside>
+
+  <!-- Floating Compact Toolbar -->
+  <div class="floating-toolbar" role="region" aria-label="Điều khiển nhanh">
+    <button type="button" id="music-toggle-btn" class="tool-pill" aria-pressed="false">
+      <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3" fill="currentColor"/>
+        <circle cx="18" cy="16" r="3" fill="currentColor"/>
+      </svg>
+      <span id="music-label">Me and you</span>
+    </button>
+    <button type="button" id="open-customize-btn" class="tool-pill tool-pill--primary" aria-label="Tùy chỉnh thiệp sinh nhật">
+      <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span>Tùy chỉnh</span>
+    </button>
+  </div>
+
+  <!-- Customize Dialog -->
+  <dialog id="customize-dialog" class="customize-dialog" aria-labelledby="dialog-title">
+    <form id="customize-form" class="dialog-inner" method="dialog">
+      <div class="dialog-header">
+        <h2 id="dialog-title" class="dialog-title">Tùy Chỉnh Thiệp Sinh Nhật</h2>
+        <button type="button" id="close-dialog-btn" class="dialog-close" aria-label="Đóng hộp thoại">×</button>
+      </div>
+
+      <p class="dialog-desc">Điền tên bạn thân và lời chúc riêng rồi sao chép link gửi ngay cho cậu ấy nhé!</p>
+
+      <div class="form-field">
+        <label for="input-recipient">Tên bạn thân</label>
+        <input id="input-recipient" name="to" type="text" maxlength="40" placeholder="Ví dụ: Tường Minh" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="input-age">Tuổi mới (tùy chọn)</label>
+          <input id="input-age" name="age" type="number" min="1" max="120" placeholder="Ví dụ: 20">
+        </div>
+        <div class="form-field">
+          <label for="input-density">Mật độ hiệu ứng rơi</label>
+          <select id="input-density" name="density">
+            <option value="gentle">Ít nhẹ nhàng</option>
+            <option value="lush">Vừa phải (mặc định)</option>
+            <option value="garden">Rộn ràng</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="input-sender">Tên người gửi</label>
+        <input id="input-sender" name="from" type="text" maxlength="40" placeholder="Ví dụ: Minh">
+      </div>
+
+      <div class="form-field">
+        <label for="input-message">Lời chúc sinh nhật (mỗi dòng là 1 đoạn)</label>
+        <textarea id="input-message" name="msg" rows="6" maxlength="2000" placeholder="Viết lời chúc thật dễ thương..."></textarea>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="submit" id="save-custom-btn" class="btn btn-primary">Lưu thay đổi</button>
+        <button type="button" id="copy-link-btn" class="btn btn-secondary">Sao chép link thiệp</button>
+        <button type="button" id="reset-custom-btn" class="btn btn-ghost">Khôi phục mặc định</button>
+      </div>
+
+      <p id="dialog-feedback" class="dialog-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'cute-floral-birthday-config-v4';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var XLINK_NS = 'http://www.w3.org/1999/xlink';
+
+  var DEFAULT_CONFIG = {
+    recipientName: 'Tường Minh',
+    age: '',
+    senderName: 'Bạn của mày',
+    message: [
+      'Dù sinh nhật mày đã qua rồi nhưng bây giờ tao mới gửi mày thư này, xin lỗi vì sự chậm trễ này.',
+      'Sang tuổi mới tao chúc mày sẽ luôn hạnh phúc, học giỏi hơn và luôn đủ mạnh mẽ để vượt qua những khó khăn phía trước, tao tin mày sẽ làm được.',
+      'Tao chỉ mong cuộc đời mày mọi thứ sẽ luôn diễn ra một cách thuận buồm xuôi gió dẫu tên tao không còn trong những trang tiếp theo nữa, trong suốt quãng thời gian tụi mình đồng hành chung với nhau tao cảm thấy rất vui và hạnh phúc khi có một người bạn như mày, mày luôn ở bên tao, an ủi tao, động viên tao những lúc tao cảm thấy không vui và tao cảm thấy rất biết ơn điều đó.',
+      'Dù có những lúc tao vô tình làm những điều khiến mày cảm thấy tổn thương, phiền lòng thì thật tâm tao xin lỗi mày nhiều lắm, dù sau này tụi mình có ra sao đi nữa thì những khoảnh khắc mà tụi mình có với nhau sẽ luôn là một phần kí ức đẹp mà tao chẳng thể nào quên và tao cảm thấy rất trân trọng khi có được một người bạn như mày.'
+    ].join('\n'),
+    petalDensity: 'lush'
+  };
+
+  var ANIMAL_TYPES = ['bunny', 'cat', 'shiba', 'capybara', 'bear', 'panda', 'duck', 'penguin'];
+  var LIGHT_FLOWERS = ['sakura', 'daisy'];
+  var GIFT_POOL = ['bunny', 'cat', 'shiba', 'capybara', 'bear', 'panda', 'duck', 'penguin', 'sakura', 'daisy'];
+
+  // 12 cozy plushie & light flower anchor slots inside the wicker gift basket
+  var BOUQUET_SLOTS = [
+    { x: 180, y: 168, size: 80, rot: 0 },
+    { x: 120, y: 174, size: 74, rot: -8 },
+    { x: 240, y: 174, size: 74, rot: 8 },
+    { x: 180, y: 120, size: 72, rot: 0 },
+    { x: 86, y: 192, size: 48, rot: -14 },
+    { x: 274, y: 192, size: 48, rot: 14 },
+    { x: 132, y: 134, size: 68, rot: -10 },
+    { x: 228, y: 134, size: 68, rot: 10 },
+    { x: 144, y: 194, size: 68, rot: -5 },
+    { x: 216, y: 194, size: 68, rot: 5 },
+    { x: 96, y: 156, size: 62, rot: -14 },
+    { x: 264, y: 156, size: 62, rot: 14 }
+  ];
+
+  // Pre-filled with 4 cute animals + 2 dainty flowers
+  var INITIAL_BOUQUET = ['bunny', 'cat', 'shiba', 'capybara', 'sakura', 'daisy'];
+
+  var DENSITY_COUNTS = {
+    gentle: 12,
+    lush: 24,
+    garden: 40
+  };
+
+  var VIVID_PALETTE = ['#F472B6', '#FB7185', '#FBBF24', '#60A5FA', '#F9A8D4', '#FDBA74', '#C084FC'];
+
+  function getGiftSymbolId(type) {
+    if (LIGHT_FLOWERS.indexOf(type) !== -1) {
+      return 'flower-' + type;
+    }
+    return 'animal-' + type;
+  }
+
+  // --- Helpers ---
+  function qs(selector) {
+    return document.querySelector(selector);
+  }
+
+  function qsa(selector) {
+    return Array.prototype.slice.call(document.querySelectorAll(selector));
+  }
+
+  function createSvgUse(symbolId, attrs) {
+    var use = document.createElementNS(SVG_NS, 'use');
+    var ref = '#' + symbolId;
+    use.setAttribute('href', ref);
+    use.setAttributeNS(XLINK_NS, 'xlink:href', ref);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        use.setAttribute(key, String(attrs[key]));
+      });
+    }
+    return use;
+  }
+
+  function hasOwn(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function isValidDensity(value) {
+    return typeof value === 'string' && hasOwn(DENSITY_COUNTS, value);
+  }
+
+  function parseValidAge(raw) {
+    if (typeof raw !== 'string') return '';
+    var trimmed = raw.trim();
+    if (!/^\d{1,3}$/.test(trimmed)) return '';
+    var num = parseInt(trimmed, 10);
+    if (num < 1 || num > 120) return '';
+    return String(num);
+  }
+
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // --- Config State (URL Params > localStorage > Default) ---
+  function loadConfig() {
+    var config = {
+      recipientName: DEFAULT_CONFIG.recipientName,
+      age: DEFAULT_CONFIG.age,
+      senderName: DEFAULT_CONFIG.senderName,
+      message: DEFAULT_CONFIG.message,
+      petalDensity: DEFAULT_CONFIG.petalDensity
+    };
+
+    try {
+      var savedRaw = window.localStorage.getItem(STORAGE_KEY);
+      if (savedRaw) {
+        var saved = JSON.parse(savedRaw);
+        if (saved && typeof saved === 'object') {
+          if (typeof saved.recipientName === 'string' && saved.recipientName.trim()) {
+            config.recipientName = saved.recipientName.trim().slice(0, 40);
+          }
+          if (typeof saved.age === 'string') {
+            config.age = parseValidAge(saved.age);
+          }
+          if (typeof saved.senderName === 'string' && saved.senderName.trim()) {
+            config.senderName = saved.senderName.trim().slice(0, 40);
+          }
+          if (typeof saved.message === 'string' && saved.message.trim()) {
+            config.message = saved.message.trim().slice(0, 2000);
+          }
+          if (isValidDensity(saved.petalDensity)) {
+            config.petalDensity = saved.petalDensity;
+          }
+        }
+      }
+    } catch (_err) {
+      // Ignore storage access errors (e.g., restricted file:// contexts)
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var toParam = params.get('to');
+    var ageParam = params.get('age');
+    var fromParam = params.get('from');
+    var msgParam = params.get('msg');
+    var densityParam = params.get('density');
+
+    if (toParam && toParam.trim()) {
+      config.recipientName = toParam.trim().slice(0, 40);
+    }
+    if (ageParam !== null) {
+      var parsedAge = parseValidAge(ageParam);
+      if (parsedAge) config.age = parsedAge;
+    }
+    if (fromParam && fromParam.trim()) {
+      config.senderName = fromParam.trim().slice(0, 40);
+    }
+    if (msgParam && msgParam.trim()) {
+      config.message = msgParam.trim().slice(0, 2000);
+    }
+    if (densityParam && isValidDensity(densityParam)) {
+      config.petalDensity = densityParam;
+    }
+
+    return config;
+  }
+
+  function saveConfig(config) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
+  function clearSavedConfig() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
+  // --- Toast Helper (keep live region mounted, toggle visual class) ---
+  var toastTimer = null;
+  function showToast(text, duration) {
+    var toastEl = qs('#toast');
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add('is-visible');
+    if (toastTimer) {
+      window.clearTimeout(toastTimer);
+    }
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('is-visible');
+    }, duration || 2400);
+  }
+
+  // --- Ambient Falling Flowers & Petals Canvas Engine (#petal-canvas) ---
+  var PetalGarden = (function () {
+    var canvas = qs('#petal-canvas');
+    var ctx = canvas ? canvas.getContext('2d') : null;
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var petals = [];
+    var baseCount = DENSITY_COUNTS.lush;
+    var targetCount = DENSITY_COUNTS.lush;
+    var rafId = null;
+
+    function computeTargetCount() {
+      var scale = width < 600 ? 0.65 : 1;
+      return Math.max(12, Math.round(baseCount * scale));
+    }
+
+    function resize() {
+      if (!canvas || !ctx) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      targetCount = computeTargetCount();
+      syncCount();
+    }
+
+    function createPetal(randomY) {
+      var color = VIVID_PALETTE[Math.floor(Math.random() * VIVID_PALETTE.length)];
+      var roll = Math.random();
+      // 35% mini pastel hearts, 25% twinkling gold 4-point stars, 20% tiny cute pawprints, 20% light soft petals
+      var kind = roll < 0.35 ? 'heart' : (roll < 0.60 ? 'twinkle' : (roll < 0.80 ? 'paw' : 'petal'));
+      var size = kind === 'paw'
+        ? (8 + Math.random() * 4.5)
+        : (kind === 'heart'
+          ? (7 + Math.random() * 5)
+          : (kind === 'twinkle' ? (5 + Math.random() * 4.2) : (7 + Math.random() * 5.5)));
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -28 - Math.random() * 80,
+        size: size,
+        speedY: 0.68 + Math.random() * 0.95,
+        swayAmp: 0.55 + Math.random() * 1.15,
+        swaySpeed: 0.011 + Math.random() * 0.018,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.04,
+        wobblePhase: Math.random() * Math.PI * 2,
+        wobbleSpeed: 0.025 + Math.random() * 0.032,
+        color: kind === 'twinkle'
+          ? '#FBBF24'
+          : (kind === 'paw' ? (Math.random() < 0.5 ? '#F9A8C4' : '#FDBA9C') : color),
+        alpha: kind === 'petal' ? (0.58 + Math.random() * 0.16) : (0.76 + Math.random() * 0.16),
+        kind: kind
+      };
+    }
+
+    function syncCount() {
+      while (petals.length < targetCount) {
+        petals.push(createPetal(true));
+      }
+      if (petals.length > targetCount) {
+        petals.length = targetCount;
+      }
+    }
+
+    function drawHeart(p) {
+      var s = p.size;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.55);
+      ctx.bezierCurveTo(-s * 1.1, -s * 0.1, -s * 0.78, -s * 1.05, 0, -s * 0.42);
+      ctx.bezierCurveTo(s * 0.78, -s * 1.05, s * 1.1, -s * 0.1, 0, s * 0.55);
+      ctx.fill();
+    }
+
+    function drawPaw(p) {
+      var s = p.size;
+      ctx.fillStyle = p.color;
+      // Main rounded paw pad
+      ctx.beginPath();
+      ctx.ellipse(0, s * 0.28, s * 0.52, s * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // 3 tiny toe beans
+      ctx.beginPath();
+      ctx.arc(-s * 0.46, -s * 0.24, s * 0.22, 0, Math.PI * 2);
+      ctx.arc(0, -s * 0.42, s * 0.24, 0, Math.PI * 2);
+      ctx.arc(s * 0.46, -s * 0.24, s * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawTwinkle(p) {
+      var pulse = 0.65 + 0.45 * Math.sin(p.wobblePhase * 1.8);
+      var r = p.size * pulse;
+      ctx.fillStyle = '#FBBF24';
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 1.45);
+      ctx.quadraticCurveTo(0, 0, r * 1.45, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r * 1.45);
+      ctx.quadraticCurveTo(0, 0, -r * 1.45, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r * 1.45);
+      ctx.fill();
+      ctx.fillStyle = '#FEF9C3';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      if (p.kind === 'heart') {
+        drawHeart(p);
+      } else if (p.kind === 'paw') {
+        drawPaw(p);
+      } else if (p.kind === 'twinkle') {
+        drawTwinkle(p);
+      } else {
+        var flip = 0.62 + 0.38 * Math.cos(p.wobblePhase);
+        ctx.scale(flip, 1);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.92, -p.size * 0.48, p.size * 0.85, p.size * 0.68, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.85, p.size * 0.68, -p.size * 0.92, -p.size * 0.48, 0, -p.size);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (ctx) {
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    function startLoop() {
+      if (!ctx || rafId || prefersReducedMotion() || document.hidden) return;
+      tick();
+    }
+
+    function tick() {
+      if (!ctx) return;
+      if (prefersReducedMotion() || document.hidden) {
+        stopLoop();
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+
+      for (var i = 0; i < petals.length; i += 1) {
+        var p = petals[i];
+        p.phase += p.swaySpeed;
+        p.wobblePhase += p.wobbleSpeed;
+        p.y += p.speedY;
+        p.x += Math.sin(p.phase) * p.swayAmp;
+        p.rot += p.rotSpeed;
+
+        if (p.y > height + 30) {
+          petals[i] = createPetal(false);
+        } else if (p.x < -36) {
+          p.x = width + 24;
+        } else if (p.x > width + 36) {
+          p.x = -24;
+        }
+        drawPetal(p);
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function handleMotionChange() {
+      if (prefersReducedMotion()) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    }
+
+    function init(density) {
+      if (!canvas || !ctx) return;
+      baseCount = isValidDensity(density) ? DENSITY_COUNTS[density] : DENSITY_COUNTS.lush;
+      resize();
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stopLoop();
+        } else {
+          startLoop();
+        }
+      });
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', handleMotionChange);
+        } else if (typeof mq.addListener === 'function') {
+          mq.addListener(handleMotionChange);
+        }
+      }
+      startLoop();
+    }
+
+    function setDensity(density) {
+      baseCount = isValidDensity(density) ? DENSITY_COUNTS[density] : DENSITY_COUNTS.lush;
+      targetCount = computeTargetCount();
+      syncCount();
+    }
+
+    return {
+      init: init,
+      setDensity: setDensity
+    };
+  })();
+
+  // --- High-Z Celebration FX Canvas Engine (#fx-canvas) ---
+  var FxGarden = (function () {
+    var canvas = qs('#fx-canvas');
+    var ctx = canvas ? canvas.getContext('2d') : null;
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var particles = [];
+    var rafId = null;
+    var lastTrailTime = 0;
+    var fireworkTimers = [];
+
+    function resize() {
+      if (!canvas || !ctx) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      particles.length = 0;
+      for (var i = 0; i < fireworkTimers.length; i += 1) {
+        window.clearTimeout(fireworkTimers[i]);
+      }
+      fireworkTimers.length = 0;
+      if (ctx) {
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    function startLoop() {
+      if (!ctx || rafId || prefersReducedMotion() || document.hidden || !particles.length) return;
+      tick();
+    }
+
+    function pickShape() {
+      var r = Math.random();
+      if (r < 0.26) return 'ribbon';
+      if (r < 0.50) return 'heart';
+      if (r < 0.70) return 'sparkle';
+      if (r < 0.88) return 'paw';
+      return 'petal';
+    }
+
+    function spawnBurst(originX, originY, count, opts) {
+      if (!ctx || prefersReducedMotion() || document.hidden) return;
+      var total = count || 22;
+      var speedScale = (opts && opts.speedScale) ? opts.speedScale : 1;
+      var allowedShapes = (opts && opts.shapes) ? opts.shapes : null;
+
+      for (var i = 0; i < total; i += 1) {
+        var angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.45;
+        var speed = (2.4 + Math.random() * 5.6) * speedScale;
+        var shape = allowedShapes
+          ? allowedShapes[Math.floor(Math.random() * allowedShapes.length)]
+          : pickShape();
+        var size = shape === 'paw'
+          ? (7 + Math.random() * 4.5)
+          : shape === 'heart'
+            ? (6 + Math.random() * 5.5)
+            : shape === 'ribbon'
+              ? (7 + Math.random() * 6.5)
+              : (5.5 + Math.random() * 5);
+
+        particles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (2.4 + Math.random() * 1.4),
+          size: size,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.2,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: 0.08 + Math.random() * 0.1,
+          color: shape === 'sparkle'
+            ? (Math.random() < 0.7 ? '#FBBF24' : '#FEF08A')
+            : shape === 'heart'
+              ? (Math.random() < 0.5 ? '#FB7185' : '#F472B6')
+              : shape === 'paw'
+                ? (Math.random() < 0.5 ? '#F9A8C4' : '#FDBA9C')
+                : VIVID_PALETTE[Math.floor(Math.random() * VIVID_PALETTE.length)],
+          shape: shape,
+          gravity: (opts && typeof opts.gravity === 'number') ? opts.gravity : 0.11,
+          life: 1,
+          decay: 0.011 + Math.random() * 0.011
+        });
+      }
+      startLoop();
+    }
+
+    function spawnTrail(x, y) {
+      if (!ctx || prefersReducedMotion() || document.hidden) return;
+      var now = Date.now();
+      if (now - lastTrailTime < 75) return;
+      lastTrailTime = now;
+      if (particles.length > 260) return;
+
+      var shape = Math.random() < 0.5 ? 'sparkle' : 'petal';
+      particles.push({
+        x: x + (Math.random() - 0.5) * 10,
+        y: y + (Math.random() - 0.5) * 10,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -0.4 - Math.random() * 0.8,
+        size: shape === 'sparkle' ? (4.5 + Math.random() * 3.5) : (5 + Math.random() * 4),
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.08,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: 0.06,
+        color: shape === 'sparkle' ? '#FBBF24' : VIVID_PALETTE[Math.floor(Math.random() * VIVID_PALETTE.length)],
+        shape: shape,
+        gravity: 0.02,
+        life: 0.88,
+        decay: 0.028 + Math.random() * 0.014
+      });
+      startLoop();
+    }
+
+    function launchFireworks() {
+      if (!ctx || prefersReducedMotion() || document.hidden) return;
+      var w = width || window.innerWidth;
+      var h = height || window.innerHeight;
+      var waves = [
+        { x: w * 0.24, y: h * 0.34, delay: 0, count: 30 },
+        { x: w * 0.76, y: h * 0.3, delay: 220, count: 30 },
+        { x: w * 0.5, y: h * 0.24, delay: 440, count: 38 }
+      ];
+      waves.forEach(function (wave) {
+        var id = window.setTimeout(function () {
+          spawnBurst(wave.x, wave.y, wave.count, { speedScale: 1.25 });
+        }, wave.delay);
+        fireworkTimers.push(id);
+      });
+    }
+
+    function drawParticle(b) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, b.life));
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.rot);
+
+      if (b.shape === 'ribbon') {
+        var flip = 0.35 + 0.65 * Math.abs(Math.cos(b.wobble));
+        ctx.scale(flip, 1);
+        ctx.fillStyle = b.color;
+        ctx.fillRect(-b.size * 0.32, -b.size * 0.85, b.size * 0.64, b.size * 1.7);
+      } else if (b.shape === 'paw') {
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.ellipse(0, b.size * 0.28, b.size * 0.52, b.size * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(-b.size * 0.46, -b.size * 0.24, b.size * 0.22, 0, Math.PI * 2);
+        ctx.arc(0, -b.size * 0.42, b.size * 0.24, 0, Math.PI * 2);
+        ctx.arc(b.size * 0.46, -b.size * 0.24, b.size * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (b.shape === 'heart') {
+        var hs = b.size * 0.85;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.moveTo(0, hs * 0.55);
+        ctx.bezierCurveTo(-hs * 1.1, -hs * 0.1, -hs * 0.75, -hs * 1.05, 0, -hs * 0.42);
+        ctx.bezierCurveTo(hs * 0.75, -hs * 1.05, hs * 1.1, -hs * 0.1, 0, hs * 0.55);
+        ctx.fill();
+      } else if (b.shape === 'sparkle') {
+        var r = b.size;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 1.3);
+        ctx.quadraticCurveTo(0, 0, r * 1.3, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r * 1.3);
+        ctx.quadraticCurveTo(0, 0, -r * 1.3, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r * 1.3);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -b.size);
+        ctx.bezierCurveTo(b.size * 0.9, -b.size * 0.5, b.size * 0.85, b.size * 0.65, 0, b.size);
+        ctx.bezierCurveTo(-b.size * 0.85, b.size * 0.65, -b.size * 0.9, -b.size * 0.5, 0, -b.size);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function tick() {
+      if (!ctx) return;
+      if (prefersReducedMotion() || document.hidden) {
+        stopLoop();
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+
+      for (var j = particles.length - 1; j >= 0; j -= 1) {
+        var b = particles[j];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += b.gravity;
+        b.vx *= 0.985;
+        b.rot += b.rotSpeed;
+        b.wobble += b.wobbleSpeed;
+        b.life -= b.decay;
+        if (b.life <= 0) {
+          particles.splice(j, 1);
+          continue;
+        }
+        drawParticle(b);
+      }
+
+      if (particles.length > 0) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function handleMotionChange() {
+      if (prefersReducedMotion()) {
+        stopLoop();
+      }
+    }
+
+    function init() {
+      if (!canvas || !ctx) return;
+      resize();
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stopLoop();
+        }
+      });
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', handleMotionChange);
+        } else if (typeof mq.addListener === 'function') {
+          mq.addListener(handleMotionChange);
+        }
+      }
+      // Subtle desktop mouse-move sparkle/petal trail
+      document.addEventListener('pointermove', function (evt) {
+        if (evt.pointerType !== 'mouse') return;
+        spawnTrail(evt.clientX, evt.clientY);
+      }, { passive: true });
+    }
+
+    return {
+      init: init,
+      spawnBurst: spawnBurst,
+      launchFireworks: launchFireworks
+    };
+  })();
+
+  // --- Click-Anywhere Cute Animal Sticker Pop (1 random SVG animal + 2 companion heart/star stickers + FX burst) ---
+  function spawnClickBloom(x, y) {
+    var layer = qs('#bloom-layer');
+    if (!layer || prefersReducedMotion()) return;
+
+    var mainAnimal = ANIMAL_TYPES[Math.floor(Math.random() * ANIMAL_TYPES.length)];
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'click-bloom');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.style.left = x + 'px';
+    svg.style.top = y + 'px';
+    svg.appendChild(createSvgUse('animal-' + mainAnimal));
+    layer.appendChild(svg);
+
+    var offsets = [
+      { dx: -38 - Math.random() * 18, dy: -28 - Math.random() * 18, rot: -115, sym: 'mini-heart' },
+      { dx: 38 + Math.random() * 18, dy: -22 - Math.random() * 18, rot: 130, sym: 'mini-star' }
+    ];
+    offsets.forEach(function (off) {
+      var mini = document.createElementNS(SVG_NS, 'svg');
+      mini.setAttribute('class', 'click-bloom-companion');
+      mini.setAttribute('viewBox', '0 0 100 100');
+      mini.style.left = x + 'px';
+      mini.style.top = y + 'px';
+      mini.style.setProperty('--dx', Math.round(off.dx) + 'px');
+      mini.style.setProperty('--dy', Math.round(off.dy) + 'px');
+      mini.style.setProperty('--rot', off.rot + 'deg');
+      mini.appendChild(createSvgUse(off.sym));
+      layer.appendChild(mini);
+      window.setTimeout(function () {
+        if (mini.parentNode) {
+          mini.parentNode.removeChild(mini);
+        }
+      }, 1000);
+    });
+
+    FxGarden.spawnBurst(x, y, 14, { shapes: ['heart', 'sparkle', 'paw', 'petal'], speedScale: 0.92 });
+
+    window.setTimeout(function () {
+      if (svg.parentNode) {
+        svg.parentNode.removeChild(svg);
+      }
+    }, 1250);
+  }
+
+  // --- Native HTML5 Audio Player ("Me and you - Natsam studio") ---
+  var MusicBox = (function () {
+    var audio = qs('#bg-music-audio');
+    var playing = false;
+    var minimized = false;
+    var initialized = false;
+    var eventsBound = false;
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      var total = Math.floor(sec);
+      var m = Math.floor(total / 60);
+      var s = total % 60;
+      return m + ':' + (s < 10 ? '0' + s : String(s));
+    }
+
+    function updateUi() {
+      var btn = qs('#music-toggle-btn');
+      var dock = qs('#music-dock');
+      var playBtn = qs('#music-play-btn');
+      var muteBtn = qs('#music-mute-btn');
+      var muted = Boolean(audio && audio.muted);
+
+      if (btn) {
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        btn.classList.toggle('is-playing', playing);
+      }
+      if (dock) {
+        dock.classList.toggle('is-playing', playing);
+      }
+      if (playBtn) {
+        playBtn.setAttribute('aria-label', playing ? 'Tạm dừng nhạc' : 'Phát nhạc');
+        var iconPlay = playBtn.querySelector('.icon-play');
+        var iconPause = playBtn.querySelector('.icon-pause');
+        if (iconPlay) iconPlay.toggleAttribute('hidden', playing);
+        if (iconPause) iconPause.toggleAttribute('hidden', !playing);
+      }
+      if (muteBtn) {
+        muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+        muteBtn.setAttribute('aria-label', muted ? 'Bật tiếng nhạc' : 'Tắt tiếng nhạc');
+        var iconOn = muteBtn.querySelector('.icon-vol-on');
+        var iconOff = muteBtn.querySelector('.icon-vol-off');
+        if (iconOn) iconOn.toggleAttribute('hidden', muted);
+        if (iconOff) iconOff.toggleAttribute('hidden', !muted);
+      }
+    }
+
+    function syncProgress() {
+      if (!audio) return;
+      var curEl = qs('#music-current-time');
+      var durEl = qs('#music-duration');
+      var seekEl = qs('#music-seek');
+      var dur = audio.duration;
+      var cur = audio.currentTime;
+      if (curEl) curEl.textContent = formatTime(cur);
+      if (durEl) durEl.textContent = formatTime(dur);
+      if (seekEl && isFinite(dur) && dur > 0) {
+        seekEl.value = String((cur / dur) * 100);
+      } else if (seekEl) {
+        seekEl.value = '0';
+      }
+    }
+
+    function setMinimized(flag) {
+      minimized = Boolean(flag);
+      var dock = qs('#music-dock');
+      var toggleBtn = qs('#music-dock-toggle');
+      if (dock) {
+        dock.classList.toggle('is-minimized', minimized);
+      }
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-expanded', minimized ? 'false' : 'true');
+        toggleBtn.textContent = minimized ? '+' : '−';
+        toggleBtn.setAttribute('aria-label', minimized ? 'Mở rộng trình phát nhạc' : 'Thu gọn trình phát nhạc');
+      }
+    }
+
+    function bindEvents() {
+      if (eventsBound || !audio) return;
+      eventsBound = true;
+
+      var errorNote = qs('#music-error-note');
+      var playBtn = qs('#music-play-btn');
+      var muteBtn = qs('#music-mute-btn');
+      var seekEl = qs('#music-seek');
+
+      audio.addEventListener('play', function () {
+        playing = true;
+        if (errorNote) errorNote.hidden = true;
+        updateUi();
+      });
+      audio.addEventListener('pause', function () {
+        playing = false;
+        updateUi();
+      });
+      audio.addEventListener('loadedmetadata', syncProgress);
+      audio.addEventListener('durationchange', syncProgress);
+      audio.addEventListener('timeupdate', syncProgress);
+      audio.addEventListener('volumechange', updateUi);
+      audio.addEventListener('error', function () {
+        playing = false;
+        if (errorNote) errorNote.hidden = false;
+        updateUi();
+      });
+
+      if (playBtn) {
+        playBtn.addEventListener('click', toggle);
+      }
+      if (muteBtn) {
+        muteBtn.addEventListener('click', function () {
+          audio.muted = !audio.muted;
+          updateUi();
+        });
+      }
+      if (seekEl) {
+        seekEl.addEventListener('input', function () {
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
+          }
+        });
+      }
+    }
+
+    function start() {
+      if (!audio) return;
+      bindEvents();
+      var dock = qs('#music-dock');
+      if (dock) {
+        dock.hidden = false;
+      }
+      if (!initialized) {
+        initialized = true;
+        setMinimized(window.innerWidth < 640);
+      }
+      var playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(function () {
+          playing = true;
+          updateUi();
+        }).catch(function () {
+          playing = false;
+          updateUi();
+        });
+      } else {
+        playing = !audio.paused;
+        updateUi();
+      }
+    }
+
+    function stop() {
+      if (!audio) return;
+      audio.pause();
+      playing = false;
+      updateUi();
+    }
+
+    function toggle() {
+      if (!audio) return;
+      if (audio.paused) {
+        start();
+      } else {
+        stop();
+      }
+    }
+
+    function toggleMinimized() {
+      setMinimized(!minimized);
+    }
+
+    return {
+      start: start,
+      stop: stop,
+      toggle: toggle,
+      toggleMinimized: toggleMinimized,
+      isPlaying: function () { return playing; }
+    };
+  })();
+
+  // --- Apply Config to DOM (strictly textContent / createElement) ---
+  var currentConfig = loadConfig();
+  var refreshCakeStatus = null;
+
+  function renderConfig(config) {
+    var recipient = config.recipientName || DEFAULT_CONFIG.recipientName;
+    var sender = config.senderName || DEFAULT_CONFIG.senderName;
+
+    var envRecipient = qs('#envelope-recipient');
+    var heroName = qs('#hero-recipient-name');
+    var footerName = qs('#footer-recipient-name');
+    var agePill = qs('#hero-age-pill');
+    var greeting = qs('#letter-greeting');
+    var body = qs('#letter-body');
+    var sig = qs('#letter-signature');
+
+    if (envRecipient) envRecipient.textContent = recipient;
+    if (heroName) heroName.textContent = recipient;
+    if (footerName) footerName.textContent = recipient;
+    if (greeting) greeting.textContent = 'Gửi ' + recipient + ',';
+    if (sig) sig.textContent = 'Trân trọng, ' + sender;
+
+    if (agePill) {
+      if (config.age && config.age.trim()) {
+        agePill.textContent = 'Tuổi ' + config.age.trim() + ' rạng rỡ';
+        agePill.hidden = false;
+      } else {
+        agePill.textContent = '';
+        agePill.hidden = true;
+      }
+    }
+
+    if (body) {
+      body.textContent = '';
+      var lines = String(config.message || DEFAULT_CONFIG.message).split(/\r?\n/);
+      lines.forEach(function (line) {
+        var trimmed = line.trim();
+        if (!trimmed) return;
+        var p = document.createElement('p');
+        p.textContent = trimmed;
+        body.appendChild(p);
+      });
+    }
+
+    document.title = 'Chúc Mừng Sinh Nhật ' + recipient + ' — Hội Thú Bông Nhỏ';
+    PetalGarden.setDensity(config.petalDensity);
+    if (refreshCakeStatus) {
+      refreshCakeStatus();
+    }
+  }
+
+  // --- Hero Entrance Stagger & Scroll Reveal ---
+  function triggerHeroReveal(immediate) {
+    var heroCard = qs('.hero-card');
+    var items = qsa('.hero-reveal');
+    if (!heroCard || !items.length) return;
+    if (immediate || prefersReducedMotion()) {
+      heroCard.classList.remove('is-waiting-reveal');
+      items.forEach(function (el) {
+        el.classList.add('is-revealed');
+      });
+      return;
+    }
+    items.forEach(function (el, idx) {
+      window.setTimeout(function () {
+        el.classList.add('is-revealed');
+      }, idx * 95);
+    });
+    window.setTimeout(function () {
+      heroCard.classList.remove('is-waiting-reveal');
+    }, items.length * 95 + 750);
+  }
+
+  function setupScrollReveal() {
+    var els = qsa('.reveal-on-scroll');
+    if (!els.length) return;
+
+    if (prefersReducedMotion() || typeof window.IntersectionObserver !== 'function') {
+      els.forEach(function (el) {
+        el.classList.add('is-in-view');
+      });
+      return;
+    }
+
+    document.body.classList.add('reveal-ready');
+    var observer = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -24px 0px'
+    });
+
+    els.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  // --- Act 1: Envelope Intro ---
+  function setBackgroundInert(isInert) {
+    var targets = [qs('#main-content'), qs('.flower-meadow'), qs('.floating-toolbar'), qs('#music-dock')];
+    targets.forEach(function (el) {
+      if (el) {
+        el.inert = Boolean(isInert);
+      }
+    });
+  }
+
+  function setupEnvelope() {
+    var overlay = qs('#envelope-overlay');
+    var btn = qs('#open-envelope-btn');
+    var heroCard = qs('.hero-card');
+    var mainHeading = qs('#main-heading');
+    if (!overlay || !btn) return;
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('skipIntro') === '1') {
+      overlay.hidden = true;
+      document.body.classList.remove('overlay-open');
+      setBackgroundInert(false);
+      triggerHeroReveal(true);
+      return;
+    }
+
+    document.body.classList.add('overlay-open');
+    setBackgroundInert(true);
+    if (heroCard && !prefersReducedMotion()) {
+      heroCard.classList.add('is-waiting-reveal');
+    }
+
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('is-opening')) return;
+      btn.classList.add('is-opening');
+
+      var rect = btn.getBoundingClientRect();
+      FxGarden.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42, { speedScale: 1.18 });
+      MusicBox.start();
+
+      var reduced = prefersReducedMotion();
+      window.setTimeout(function () {
+        overlay.classList.add('is-leaving');
+        document.body.classList.remove('overlay-open');
+        window.setTimeout(function () {
+          overlay.hidden = true;
+          setBackgroundInert(false);
+          triggerHeroReveal(false);
+          if (mainHeading) {
+            mainHeading.focus({ preventScroll: true });
+          }
+          FxGarden.launchFireworks();
+        }, reduced ? 20 : 620);
+      }, reduced ? 20 : 480);
+    });
+  }
+
+  // --- Act 2: Interactive Bunny-in-Basket ---
+  function setupBunnyPet() {
+    var btn = qs('#bunny-pet-btn');
+    if (!btn) return;
+    var messages = [
+      'Bé thỏ gửi cậu một cái ôm thật chặt nè!',
+      'Cưng xỉu luôn — chúc cậu sinh nhật thật vui!',
+      'Thỏ bông chúc tuổi mới toàn điều ngọt ngào!',
+      'Chạm chỗ trống gọi thêm hội thú bông cute nhé!'
+    ];
+    var msgIdx = 0;
+    var jumpTimer = null;
+
+    function clearJump() {
+      btn.classList.remove('is-jumping');
+      if (jumpTimer) {
+        window.clearTimeout(jumpTimer);
+        jumpTimer = null;
+      }
+    }
+
+    btn.addEventListener('animationend', function (evt) {
+      if (evt.animationName === 'bunnyJump') {
+        clearJump();
+      }
+    });
+
+    btn.addEventListener('click', function () {
+      clearJump();
+      void btn.offsetWidth;
+      btn.classList.add('is-jumping');
+      jumpTimer = window.setTimeout(clearJump, 720);
+
+      var rect = btn.getBoundingClientRect();
+      FxGarden.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.4, 24, {
+        shapes: ['heart', 'paw', 'sparkle'],
+        speedScale: 1.05
+      });
+      showToast(messages[msgIdx % messages.length], 2300);
+      msgIdx += 1;
+    });
+  }
+
+  // --- Act 3: Interactive Cake Candles ---
+  function setupCake() {
+    var candles = qsa('.candle-btn');
+    var cakeStage = qs('#cake-stage');
+    var cakeVisual = qs('.cake-visual');
+    var blowAllBtn = qs('#blow-all-btn');
+    var relightBtn = qs('#relight-btn');
+    var statusEl = qs('#cake-status');
+    if (!candles.length) return;
+
+    function getLitCandles() {
+      return candles.filter(function (c) {
+        return !c.classList.contains('is-blown');
+      });
+    }
+
+    function updateStatus(justCompleted) {
+      var lit = getLitCandles().length;
+      if (!statusEl) return;
+
+      if (lit === 0) {
+        var blowHadFocus = blowAllBtn && document.activeElement === blowAllBtn;
+        statusEl.textContent = 'Ước nguyện đã bay lên rồi! Hội thú bông chúc ' + currentConfig.recipientName + ' tuổi mới thật nhiều niềm vui và may mắn!';
+        statusEl.classList.add('is-celebrate');
+        if (cakeStage) cakeStage.classList.add('is-cheering');
+        if (blowAllBtn) blowAllBtn.hidden = true;
+        if (relightBtn) {
+          relightBtn.hidden = false;
+          if (blowHadFocus) {
+            relightBtn.focus();
+          }
+        }
+        if (justCompleted) {
+          if (cakeVisual) {
+            cakeVisual.classList.remove('is-celebrating');
+            void cakeVisual.offsetWidth;
+            cakeVisual.classList.add('is-celebrating');
+          }
+          var rect = statusEl.getBoundingClientRect();
+          FxGarden.spawnBurst(rect.left + rect.width / 2, rect.top - 90, 38, { speedScale: 1.15 });
+          FxGarden.launchFireworks();
+        }
+      } else {
+        var relightHadFocus = relightBtn && document.activeElement === relightBtn;
+        statusEl.textContent = 'Còn ' + lit + ' cây nến đang cháy — chạm vào từng nến để thổi nhé!';
+        statusEl.classList.remove('is-celebrate');
+        if (cakeStage) cakeStage.classList.remove('is-cheering');
+        if (cakeVisual) cakeVisual.classList.remove('is-celebrating');
+        if (relightBtn) relightBtn.hidden = true;
+        if (blowAllBtn) {
+          blowAllBtn.hidden = false;
+          if (relightHadFocus) {
+            blowAllBtn.focus();
+          }
+        }
+      }
+    }
+
+    refreshCakeStatus = function () {
+      updateStatus(false);
+    };
+
+    function extinguishCandle(candleBtn) {
+      if (candleBtn.classList.contains('is-blown')) return false;
+      candleBtn.classList.add('is-blown');
+      candleBtn.setAttribute('aria-pressed', 'true');
+      var rect = candleBtn.getBoundingClientRect();
+      FxGarden.spawnBurst(rect.left + rect.width / 2, rect.top + 8, 12, { speedScale: 0.9 });
+      return true;
+    }
+
+    candles.forEach(function (candle) {
+      candle.addEventListener('click', function () {
+        if (extinguishCandle(candle)) {
+          updateStatus(getLitCandles().length === 0);
+        }
+      });
+    });
+
+    if (blowAllBtn) {
+      blowAllBtn.addEventListener('click', function () {
+        var lit = getLitCandles();
+        if (!lit.length) return;
+        lit.forEach(function (candle, idx) {
+          window.setTimeout(function () {
+            if (extinguishCandle(candle)) {
+              updateStatus(getLitCandles().length === 0);
+            }
+          }, idx * 120);
+        });
+      });
+    }
+
+    if (relightBtn) {
+      relightBtn.addEventListener('click', function () {
+        candles.forEach(function (candle) {
+          candle.classList.remove('is-blown');
+          candle.setAttribute('aria-pressed', 'false');
+        });
+        updateStatus(false);
+      });
+    }
+  }
+
+  // --- Act 5: Wish Garden ---
+  function setupWishGarden() {
+    var cards = qsa('.wish-flower-card');
+    var progressEl = qs('#wish-progress');
+    var banner = qs('#wish-complete-banner');
+    if (!cards.length) return;
+
+    function updateProgress(justCompleted) {
+      var bloomed = cards.filter(function (c) {
+        return c.classList.contains('is-bloomed');
+      }).length;
+      if (progressEl) {
+        progressEl.textContent = 'Đã gặp: ' + bloomed + ' / ' + cards.length + ' bé thú cưng';
+      }
+      if (bloomed === cards.length && banner) {
+        banner.classList.add('is-visible');
+        if (justCompleted) {
+          var rect = banner.getBoundingClientRect();
+          FxGarden.spawnBurst(rect.left + rect.width / 2, rect.top + 20, 36, { speedScale: 1.15 });
+          FxGarden.launchFireworks();
+        }
+      }
+    }
+
+    cards.forEach(function (card) {
+      var trigger = card.querySelector('.wish-card-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', function () {
+        var alreadyBloomed = card.classList.contains('is-bloomed');
+        card.classList.add('is-bloomed');
+        trigger.setAttribute('aria-expanded', 'true');
+        var msg = card.querySelector('.wish-flower-message');
+        if (msg) {
+          msg.hidden = false;
+        }
+        var rect = card.getBoundingClientRect();
+        FxGarden.spawnBurst(rect.left + rect.width / 2, rect.top + 52, 20, { speedScale: 0.95 });
+        if (!alreadyBloomed) {
+          var bloomedCount = cards.filter(function (c) {
+            return c.classList.contains('is-bloomed');
+          }).length;
+          updateProgress(bloomedCount === cards.length);
+        }
+      });
+    });
+  }
+
+  // --- Act 6: Interactive Bouquet Builder ---
+  function setupBouquet() {
+    var layer = qs('#bouquet-flowers-layer');
+    var preview = qs('.bouquet-preview');
+    var countEl = qs('#bouquet-count');
+    var pickerBtns = qsa('.picker-btn');
+    var fillBtn = qs('#fill-bouquet-btn');
+    var removeOneBtn = qs('#remove-one-btn');
+    var resetBtn = qs('#reset-bouquet-btn');
+    if (!layer) return;
+
+    var chosen = INITIAL_BOUQUET.slice();
+    var cascadeTimers = [];
+    var wiggleTimer = null;
+
+    function cancelCascade() {
+      while (cascadeTimers.length) {
+        window.clearTimeout(cascadeTimers.pop());
+      }
+    }
+
+    function triggerWiggle() {
+      if (!preview || prefersReducedMotion()) return;
+      preview.classList.remove('is-wiggling');
+      void preview.offsetWidth;
+      preview.classList.add('is-wiggling');
+      if (wiggleTimer) window.clearTimeout(wiggleTimer);
+      wiggleTimer = window.setTimeout(function () {
+        preview.classList.remove('is-wiggling');
+        wiggleTimer = null;
+      }, 620);
+    }
+
+    function renderBouquet(animateFromIdx) {
+      layer.textContent = '';
+      // Render back-to-front so higher flowers look naturally layered
+      var order = chosen.map(function (type, idx) {
+        return { type: type, slot: BOUQUET_SLOTS[idx], idx: idx };
+      }).sort(function (a, b) {
+        return a.slot.y - b.slot.y;
+      });
+
+      order.forEach(function (item) {
+        var outer = document.createElementNS(SVG_NS, 'g');
+        outer.setAttribute('class', 'bouquet-flower-node');
+        outer.setAttribute('transform', 'translate(' + item.slot.x + ',' + item.slot.y + ') rotate(' + item.slot.rot + ')');
+
+        var inner = document.createElementNS(SVG_NS, 'g');
+        if (typeof animateFromIdx === 'number' && item.idx >= animateFromIdx) {
+          inner.setAttribute('class', 'bouquet-flower-pop');
+        }
+
+        var isFlower = LIGHT_FLOWERS.indexOf(item.type) !== -1;
+        var drawSize = isFlower ? Math.min(item.slot.size, 48) : item.slot.size;
+        var half = drawSize / 2;
+        var use = createSvgUse(getGiftSymbolId(item.type), {
+          x: -half,
+          y: -half,
+          width: drawSize,
+          height: drawSize
+        });
+        inner.appendChild(use);
+        outer.appendChild(inner);
+        layer.appendChild(outer);
+      });
+
+      var isFull = chosen.length >= BOUQUET_SLOTS.length;
+      var isEmpty = chosen.length === 0;
+      if (countEl) {
+        if (isFull) {
+          countEl.textContent = 'Giỏ quà đã siêu đầy ắp: ' + chosen.length + ' / ' + BOUQUET_SLOTS.length + ' món!';
+        } else if (isEmpty) {
+          countEl.textContent = 'Giỏ quà đang trống — chọn thú bông xếp vào nhé!';
+        } else {
+          countEl.textContent = 'Giỏ quà hiện có: ' + chosen.length + ' / ' + BOUQUET_SLOTS.length + ' món';
+        }
+      }
+      pickerBtns.forEach(function (btn) {
+        btn.disabled = isFull;
+      });
+      if (fillBtn) {
+        fillBtn.disabled = isFull;
+      }
+      if (removeOneBtn) {
+        removeOneBtn.disabled = isEmpty;
+      }
+    }
+
+    pickerBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        cancelCascade();
+        if (chosen.length >= BOUQUET_SLOTS.length) return;
+        var rawGift = btn.getAttribute('data-gift');
+        var giftType = rawGift === 'flower'
+          ? LIGHT_FLOWERS[Math.floor(Math.random() * LIGHT_FLOWERS.length)]
+          : rawGift;
+        if (GIFT_POOL.indexOf(giftType) === -1) return;
+        var prevLen = chosen.length;
+        chosen.push(giftType);
+        renderBouquet(prevLen);
+        triggerWiggle();
+        var svgEl = qs('#bouquet-svg');
+        if (svgEl) {
+          var rect = svgEl.getBoundingClientRect();
+          FxGarden.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.42, 14, { speedScale: 0.92 });
+        }
+      });
+    });
+
+    if (fillBtn) {
+      fillBtn.addEventListener('click', function () {
+        cancelCascade();
+        var remaining = BOUQUET_SLOTS.length - chosen.length;
+        if (remaining <= 0) return;
+
+        if (prefersReducedMotion()) {
+          var prevLen = chosen.length;
+          while (chosen.length < BOUQUET_SLOTS.length) {
+            chosen.push(GIFT_POOL[Math.floor(Math.random() * GIFT_POOL.length)]);
+          }
+          renderBouquet(prevLen);
+          showToast('Giỏ quà thú bông đầy ắp dành tặng cậu nè!');
+          return;
+        }
+
+        fillBtn.disabled = true;
+        var svgEl = qs('#bouquet-svg');
+        for (var i = 0; i < remaining; i += 1) {
+          (function (step) {
+            var tid = window.setTimeout(function () {
+              if (chosen.length >= BOUQUET_SLOTS.length) return;
+              var pick = GIFT_POOL[Math.floor(Math.random() * GIFT_POOL.length)];
+              var addIdx = chosen.length;
+              chosen.push(pick);
+              renderBouquet(addIdx);
+              if (svgEl) {
+                var rect = svgEl.getBoundingClientRect();
+                var slot = BOUQUET_SLOTS[addIdx];
+                var px = rect.left + (slot.x / 360) * rect.width;
+                var py = rect.top + (slot.y / 380) * rect.height;
+                FxGarden.spawnBurst(px, py, step === remaining - 1 ? 30 : 8, { speedScale: step === remaining - 1 ? 1.15 : 0.72 });
+              }
+              if (step === remaining - 1 || chosen.length >= BOUQUET_SLOTS.length) {
+                triggerWiggle();
+                showToast('Giỏ quà thú bông đầy ắp dành tặng cậu nè!');
+              }
+            }, step * 75);
+            cascadeTimers.push(tid);
+          })(i);
+        }
+      });
+    }
+
+    if (removeOneBtn) {
+      removeOneBtn.addEventListener('click', function () {
+        cancelCascade();
+        if (!chosen.length) return;
+        chosen.pop();
+        renderBouquet(null);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        cancelCascade();
+        chosen = INITIAL_BOUQUET.slice();
+        renderBouquet(0);
+        triggerWiggle();
+        showToast('Đã xếp lại giỏ quà ban đầu!');
+      });
+    }
+
+    renderBouquet(null);
+  }
+
+  // --- Act 7: Interactive Swaying Meadow ---
+  function setupMeadow() {
+    var meadowFlowers = qsa('.meadow-flower');
+    meadowFlowers.forEach(function (btn) {
+      var bounceTimer = null;
+
+      function clearBounce() {
+        btn.classList.remove('is-bouncing');
+        if (bounceTimer) {
+          window.clearTimeout(bounceTimer);
+          bounceTimer = null;
+        }
+      }
+
+      btn.addEventListener('animationend', function (evt) {
+        if (evt.animationName === 'meadowBounce') {
+          clearBounce();
+        }
+      });
+
+      btn.addEventListener('click', function () {
+        var blessing = btn.getAttribute('data-blessing') || 'Sinh nhật vui vẻ!';
+        clearBounce();
+        // Force reflow so repeat clicks re-trigger bounce
+        void btn.offsetWidth;
+        btn.classList.add('is-bouncing');
+        bounceTimer = window.setTimeout(clearBounce, 600);
+        var rect = btn.getBoundingClientRect();
+        FxGarden.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, { speedScale: 0.95 });
+        showToast(blessing, 2200);
+      });
+    });
+  }
+
+  // --- Customize Dialog ---
+  function setupCustomizeDialog() {
+    var dialog = qs('#customize-dialog');
+    var openBtn = qs('#open-customize-btn');
+    var closeBtn = qs('#close-dialog-btn');
+    var form = qs('#customize-form');
+    var copyBtn = qs('#copy-link-btn');
+    var resetBtn = qs('#reset-custom-btn');
+    var feedback = qs('#dialog-feedback');
+
+    var inputRecipient = qs('#input-recipient');
+    var inputAge = qs('#input-age');
+    var inputDensity = qs('#input-density');
+    var inputSender = qs('#input-sender');
+    var inputMessage = qs('#input-message');
+
+    if (!dialog || !openBtn || !form) return;
+
+    function populateForm() {
+      if (inputRecipient) inputRecipient.value = currentConfig.recipientName;
+      if (inputAge) inputAge.value = currentConfig.age;
+      if (inputDensity) inputDensity.value = currentConfig.petalDensity;
+      if (inputSender) inputSender.value = currentConfig.senderName;
+      if (inputMessage) inputMessage.value = currentConfig.message;
+      if (feedback) feedback.textContent = '';
+    }
+
+    function readFormValues() {
+      var nameVal = inputRecipient ? inputRecipient.value.trim().slice(0, 40) : '';
+      var ageVal = inputAge ? parseValidAge(inputAge.value) : '';
+      var senderVal = inputSender ? inputSender.value.trim().slice(0, 40) : '';
+      var msgVal = inputMessage ? inputMessage.value.trim().slice(0, 2000) : '';
+      var densityVal = inputDensity && isValidDensity(inputDensity.value) ? inputDensity.value : 'lush';
+
+      return {
+        recipientName: nameVal || DEFAULT_CONFIG.recipientName,
+        age: ageVal,
+        senderName: senderVal || DEFAULT_CONFIG.senderName,
+        message: msgVal || DEFAULT_CONFIG.message,
+        petalDensity: densityVal
+      };
+    }
+
+    function buildShareUrl(config) {
+      var url = new URL(window.location.href);
+      url.search = '';
+      url.hash = '';
+      url.searchParams.set('to', config.recipientName);
+      if (config.age) url.searchParams.set('age', config.age);
+      url.searchParams.set('from', config.senderName);
+      url.searchParams.set('msg', config.message);
+      url.searchParams.set('density', config.petalDensity);
+      return url.toString();
+    }
+
+    openBtn.addEventListener('click', function () {
+      populateForm();
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', 'open');
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      });
+    }
+
+    // Close on backdrop click
+    dialog.addEventListener('click', function (evt) {
+      if (evt.target === dialog && typeof dialog.close === 'function') {
+        dialog.close();
+      }
+    });
+
+    form.addEventListener('submit', function (evt) {
+      evt.preventDefault();
+      currentConfig = readFormValues();
+      saveConfig(currentConfig);
+      renderConfig(currentConfig);
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+      showToast('Đã lưu lời chúc mới rồi nha!');
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var previewConfig = readFormValues();
+        var shareUrl = buildShareUrl(previewConfig);
+        var isFileProtocol = window.location.protocol === 'file:';
+
+        function onCopied() {
+          var note = isFileProtocol
+            ? 'Đã sao chép link! Lưu ý: đang mở bằng file:// nên hãy đăng thư mục lên host (ví dụ GitHub Pages) trước khi gửi cho người khác nha.'
+            : 'Đã sao chép link thiệp! Gửi ngay cho bạn ấy thôi.';
+          if (feedback) {
+            feedback.textContent = note;
+          }
+          showToast('Đã sao chép link thiệp!');
+        }
+
+        function fallbackCopy() {
+          var temp = document.createElement('input');
+          temp.value = shareUrl;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          var ok = false;
+          try {
+            ok = Boolean(document.execCommand('copy'));
+          } catch (_err) {
+            ok = false;
+          }
+          document.body.removeChild(temp);
+          if (ok) {
+            onCopied();
+          } else if (feedback) {
+            feedback.textContent = 'Không tự copy được, bạn hãy mở từ địa chỉ https:// hoặc sao chép thủ công thanh địa chỉ sau khi lưu.';
+          }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(onCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        clearSavedConfig();
+        currentConfig = {
+          recipientName: DEFAULT_CONFIG.recipientName,
+          age: DEFAULT_CONFIG.age,
+          senderName: DEFAULT_CONFIG.senderName,
+          message: DEFAULT_CONFIG.message,
+          petalDensity: DEFAULT_CONFIG.petalDensity
+        };
+        renderConfig(currentConfig);
+        populateForm();
+        if (feedback) {
+          feedback.textContent = 'Đã khôi phục nội dung mặc định.';
+        }
+      });
+    }
+  }
+
+  // --- Wire Everything Up ---
+  function init() {
+    PetalGarden.init(currentConfig.petalDensity);
+    FxGarden.init();
+    renderConfig(currentConfig);
+    setupScrollReveal();
+    setupEnvelope();
+    setupBunnyPet();
+    setupCake();
+    setupWishGarden();
+    setupBouquet();
+    setupMeadow();
+    setupCustomizeDialog();
+
+    var scrollCakeBtn = qs('#scroll-cake-btn');
+    if (scrollCakeBtn) {
+      scrollCakeBtn.addEventListener('click', function () {
+        var target = qs('#cake-section');
+        if (target) {
+          target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+      });
+    }
+
+    var showerBtn = qs('#shower-petals-btn');
+    if (showerBtn) {
+      showerBtn.addEventListener('click', function () {
+        FxGarden.launchFireworks();
+        showToast('Pháo hoa mừng sinh nhật nè!');
+      });
+    }
+
+    var musicBtn = qs('#music-toggle-btn');
+    if (musicBtn) {
+      musicBtn.addEventListener('click', function () {
+        MusicBox.toggle();
+      });
+    }
+
+    var dockToggleBtn = qs('#music-dock-toggle');
+    if (dockToggleBtn) {
+      dockToggleBtn.addEventListener('click', function () {
+        MusicBox.toggleMinimized();
+      });
+    }
+
+    // Click anywhere on non-interactive background space to bloom a flower
+    document.addEventListener('click', function (evt) {
+      var overlay = qs('#envelope-overlay');
+      if (overlay && !overlay.hidden) return;
+      if (evt.target.closest('button, a, input, select, textarea, dialog, .floating-toolbar, .music-dock')) return;
+      spawnClickBloom(evt.clientX, evt.clientY);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
